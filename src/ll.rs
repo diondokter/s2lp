@@ -191,10 +191,9 @@ impl CrcMode {
 mod tests {
     use super::*;
     use embedded_hal_mock::eh1::spi;
-    use futures_test::test;
 
     #[test]
-    async fn read_chip_id() {
+    fn read_chip_id() {
         let mut spi_device = spi::Mock::new(&[
             spi::Transaction::transaction_start(),
             spi::Transaction::write_vec(vec![0x01, 0xF1]),
@@ -207,8 +206,8 @@ mod tests {
         ]);
         let mut s2 = Device::new(DeviceInterface::new(&mut spi_device));
 
-        let version = s2.device_info_0().read_async().await.unwrap().version();
-        let partnum = s2.device_info_1().read_async().await.unwrap().partnum();
+        let version = s2.device_info_0().read().unwrap().version();
+        let partnum = s2.device_info_1().read().unwrap().partnum();
 
         println!("Version: {:X}, partnum: {:X}", version, partnum);
         assert_eq!(version, 0xC1);

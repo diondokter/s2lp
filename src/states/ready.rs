@@ -286,7 +286,7 @@ where
         mut self,
         buffer: &mut [u8],
         mode: RxMode,
-    ) -> Result<S2lp<Rx<Format>, Spi, Sdn, Gpio, Delay>, ErrorOf<Self>> {
+    ) -> Result<S2lp<Rx<'_, Format>, Spi, Sdn, Gpio, Delay>, ErrorOf<Self>> {
         let digital_frequency = self.state.digital_frequency;
         mode.write_to_device(self.ll(), digital_frequency)?;
 
