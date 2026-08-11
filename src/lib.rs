@@ -5,7 +5,6 @@
 //! Built fully in Rust, uses [embedded_hal] and [device_driver].
 
 use core::fmt::Debug;
-use device_driver::embedded_io::ErrorKind;
 use embedded_hal::{
     digital::{InputPin, OutputPin},
     spi::SpiDevice,
@@ -59,7 +58,7 @@ impl<State, Spi: SpiDevice, Sdn: OutputPin, Gpio: InputPin + Wait, Delay: DelayN
                 delay: self.delay,
                 state: self.state,
             },
-            self.device.unwrap().interface.spi,
+            self.device.unwrap().free().spi,
         )
     }
 }
@@ -93,12 +92,11 @@ impl<State, Spi: SpiDevice, Sdn: OutputPin, Gpio: InputPin + Wait, Delay: DelayN
 
 /// The main error type of the crate
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Error<SpiError, SdnError, GpioError> {
     Device(DeviceError<SpiError>),
     Sdn(SdnError),
     Gpio(GpioError),
-    FifoError(ErrorKind),
     /// The chip could not be initialized
     Init,
     BadConfig {
@@ -111,12 +109,6 @@ pub enum Error<SpiError, SdnError, GpioError> {
     },
     BadState,
     RcoLockError,
-}
-
-impl<SpiError, SdnError, GpioError> From<ErrorKind> for Error<SpiError, SdnError, GpioError> {
-    fn from(v: ErrorKind) -> Self {
-        Self::FifoError(v)
-    }
 }
 
 impl<SpiError, SdnError, GpioError> From<DeviceError<SpiError>>
@@ -149,7 +141,7 @@ impl<SpiError: Debug, SdnError: Debug, GpioError: Debug> core::error::Error
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[repr(u8)]
 pub enum GpioNumber {
     Gpio0,

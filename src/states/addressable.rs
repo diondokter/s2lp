@@ -46,8 +46,8 @@ where
         function: GpioFunction,
     ) -> Result<(), ErrorOf<Self>> {
         self.ll()
-            .gpio_conf(number as usize)
-            .write(|reg| match function {
+            .gpio_conf()
+            .write_at(number as usize, |reg| match function {
                 GpioFunction::HiZ => {
                     reg.set_gpio_mode(GpioMode::HiZ);
                 }

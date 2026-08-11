@@ -116,7 +116,7 @@ impl PacketFormat for Ieee802154G {
 
 /// Configuration for the Ieee802154G packet format
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct Ieee802154GConfig {
     pub preamble_length: u16, // 0-2046
     pub preamble_pattern: PreamblePattern,
@@ -129,7 +129,7 @@ pub struct Ieee802154GConfig {
 
 /// Receiver metadata for the Ieee802154G packet format
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct Ieee802154GRxMetaData;
 
 impl RxMetaData for Ieee802154GRxMetaData {
@@ -145,5 +145,5 @@ impl RxMetaData for Ieee802154GRxMetaData {
 
 /// Transmission metadata for the Ieee802154G packet format
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct Ieee802154GTxMetaData;
