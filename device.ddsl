@@ -7,7 +7,6 @@ device Device {
 
     /// The TX and RX fifo. Writing writes to TX, reading reads from RX.
     buffer fifo {
-        access: RW,
         address: 255,
     },
     /// Send the S2-LP to TX state for transmission.
@@ -82,13 +81,13 @@ device Device {
             size-bytes: 1,
             bit-overlap: allow,
         
-            field GPIO_MODE 1:0 RW -> uint as enum GPIO_MODE {
+            field GPIO_MODE 1:0 -> _ as enum GPIO_MODE {
                 HiZ: 0,
                 Input: 1,
                 OutputLowPower: 2,
                 OutputHighPower: 3,
             },
-            field GPIO_SELECT_OUTPUT 7:3 RW -> uint as enum GPIO_SELECT_OUTPUT {
+            field GPIO_SELECT_OUTPUT 7:3 -> _ as enum GPIO_SELECT_OUTPUT {
                 /// nIRQ (interrupt request, active low)
                 Irq: 0,
                 /// POR inverted (active low)
@@ -152,7 +151,7 @@ device Device {
                 /// Device enables the full circuitry of the SYNTH block
                 SynthBlockFullCircuitry: 30,
             },
-            field GPIO_SELECT_INPUT 7:3 RW -> uint as enum GPIO_SELECT_INPUT {
+            field GPIO_SELECT_INPUT 7:3 -> _ as enum GPIO_SELECT_INPUT {
                 /// 1 >> TX command
                 TxCommand: 0,
                 /// 1 >> RX command
@@ -175,15 +174,15 @@ device Device {
             size-bytes: 4,
         
             /// Set the charge pump current according to the XTAL frequency (see Table 37. Table 34).
-            field PLL_CP_ISEL 31:29 RW -> uint,
+            field PLL_CP_ISEL 31:29,
             /// Synthesizer band select. This parameter selects the out-of loop
             /// divide factor of the synthesizer:
             /// - false: 4, band select factor for high band
             /// - true: 8, band select factor for middle band
             /// (see Section 5.3.1 RF channel frequency settings).
-            field BS 28 RW -> bool,
+            field BS 28,
             /// The PLL programmable divider (see Section 5.3.1 RF channel frequency settings).
-            field SYNT 27:0 RW -> uint,
+            field SYNT 27:0,
         },
     },
     /// Intermediate frequency setting for the analog RF synthesizer, default: 300 kHz, see Eq. (15).
@@ -193,7 +192,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// Intermediate frequency setting for the digital shift-to-baseband circuits, default: 300 kHz, see Eq. (15).
@@ -203,7 +202,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// Channel spacing setting, see Eq. (16).
@@ -213,7 +212,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// Channel number. This value is multiplied by the channel spacing and added to the synthesizer base frequency to generate the actual RF carrier frequency, see Eq. (16).
@@ -223,7 +222,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// The mantissa value of the data rate equation, see Eq. (14).
@@ -233,7 +232,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 2,
         
-            field value 15:0 RW -> uint,
+            field value 15:0,
         },
     },
     register MOD2 {
@@ -242,7 +241,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field ModulationType 7:4 RW -> uint as enum ModulationType {
+            field ModulationType 7:4 -> _ as enum ModulationType {
                 /// 2-FSK
                 FSK2: 0,
                 /// 4-FSK
@@ -263,7 +262,7 @@ device Device {
                 illegal: catch-all _,
             },
             /// The exponent value of the data rate equation (see Eq. (14) ).
-            field DATARATE_E 3:0 RW -> uint,
+            field DATARATE_E 3:0,
         },
     },
     register MOD1 {
@@ -273,13 +272,13 @@ device Device {
             size-bytes: 1,
         
             /// Enable the PA power interpolator (see Section 5.6.1 PA configuration).
-            field PA_INTERP_EN 7 RW -> bool,
+            field PA_INTERP_EN 7,
             /// Enable frequency interpolator for the GFSK shaping (see Section 5.4.1.1 Gaussian shaping).
-            field MOD_INTERP_EN 6 RW -> bool,
+            field MOD_INTERP_EN 6,
             /// Select the constellation map for 4-(G)FSK or 2-(G)FSK modulations (see Table 41. Constellation mapping 2-(G)FSK and Table 42. Constellation mapping 4-(G)FSK).
-            field CONST_MAP 5:4 RW -> uint,
+            field CONST_MAP 5:4,
             /// The exponent value of the frequency deviation equation (see Eq. (10)).
-            field FDEV_E 3:0 RW -> uint,
+            field FDEV_E 3:0,
         },
     },
     /// The mantissa value of the frequency deviation equation (see Eq. (10)).
@@ -289,7 +288,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field fdev_m 7:0 RW -> uint,
+            field fdev_m 7:0,
         },
     },
     /// Receiver channel filter
@@ -300,9 +299,9 @@ device Device {
             size-bytes: 1,
         
             /// The mantissa value of the receiver channel filter (see Table 44. Channel filter words).
-            field ChFlt_M 7:4 RW -> uint,
+            field ChFlt_M 7:4,
             /// The exponent value of the receiver channel filter (see Table 44. Channel filter words).
-            field ChFlt_E 3:0 RW -> uint,
+            field ChFlt_E 3:0,
         },
     },
     /// Automatic frequency compensation register 2
@@ -313,10 +312,10 @@ device Device {
             size-bytes: 1,
         
             /// Enable the freeze AFC correction upon sync word detection.
-            field AFC_FREEZE_ON_SYNC 7 RW -> bool,
+            field AFC_FREEZE_ON_SYNC 7,
             /// Enable the AFC correction.
-            field AFC_ENABLED 6 RW -> bool,
-            field AFC_MODE 5 RW -> uint as enum AFC_MODE {
+            field AFC_ENABLED 6,
+            field AFC_MODE 5 -> _ as enum AFC_MODE {
                 ClosedOnSlicer: 0,
                 ClosedOnSecondConversionStage: 1,
             },
@@ -329,7 +328,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field AFC_FAST_PERIOD 7:0 RW -> uint,
+            field AFC_FAST_PERIOD 7:0,
         },
     },
     /// Automatic frequency compensation register 0
@@ -340,9 +339,9 @@ device Device {
             size-bytes: 1,
         
             /// The AFC loop gain in fast mode (2's log).
-            field AFC_FAST_GAIN 7:4 RW -> uint,
+            field AFC_FAST_GAIN 7:4,
             /// The AFC loop gain in slow mode (2's log).
-            field AFC_SLOW_GAIN 3:0 RW -> uint,
+            field AFC_SLOW_GAIN 3:0,
         },
     },
     /// RSSI filter
@@ -353,9 +352,9 @@ device Device {
             size-bytes: 1,
         
             /// Gain of the RSSI filter.
-            field RSSI_FLT 7:4 RW -> uint,
+            field RSSI_FLT 7:4,
             /// Carrier sense mode (see Section 5.5.8.2 Carrier sense)
-            field CS_MODE 3:2 RW -> uint as enum CS_MODE {
+            field CS_MODE 3:2 -> _ as enum CS_MODE {
                 /// Static CS
                 StaticCS: 0,
                 /// Dynamic CS with 6dB dynamic threshold
@@ -374,7 +373,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// Automatic gain control 4
@@ -385,9 +384,9 @@ device Device {
             size-bytes: 1,
         
             /// Low threshold 0 for the AGC
-            field LOW_THRESHOLD_0 7:4 RW -> uint,
+            field LOW_THRESHOLD_0 7:4,
             /// Low threshold 1 for the AGC
-            field LOW_THRESHOLD_1 3:0 RW -> uint,
+            field LOW_THRESHOLD_1 3:0,
         },
     },
     /// Automatic gain control 3
@@ -398,7 +397,7 @@ device Device {
             size-bytes: 1,
         
             /// Low threshold selection (defined in the AGCCTRL4). Bitmask for each attenuation step.
-            field LOW_THRESHOLD_SEL 7:0 RW -> uint,
+            field LOW_THRESHOLD_SEL 7:0,
         },
     },
     /// Automatic gain control 2
@@ -409,9 +408,9 @@ device Device {
             size-bytes: 1,
         
             /// Enable the AGC algorithm to be frozen on SYNC
-            field FREEZE_ON_SYNC 5 RW -> bool,
+            field FREEZE_ON_SYNC 5,
             /// AGC measurement time
-            field MEAS_TIME 3:0 RW -> uint,
+            field MEAS_TIME 3:0,
         },
     },
     /// Automatic gain control 1
@@ -422,7 +421,7 @@ device Device {
             size-bytes: 1,
         
             /// High threshold for the AGC
-            field HIGH_THRESHOLD 7:4 RW -> uint,
+            field HIGH_THRESHOLD 7:4,
         },
     },
     /// Automatic gain control 0
@@ -433,9 +432,9 @@ device Device {
             size-bytes: 1,
         
             /// Enable the AGC
-            field AGC_ENABLE 7 RW -> bool,
+            field AGC_ENABLE 7,
             /// Hold time for after gain adjustment for the AGC.
-            field HOLD_TIME 5:0 RW -> uint,
+            field HOLD_TIME 5:0,
         },
     },
     register ANT_SELECT_CONF {
@@ -445,7 +444,7 @@ device Device {
             size-bytes: 1,
         
             /// Hold time for after gain adjustment for the AGC.
-            field EQU_CTRL 6:5 RW -> uint as try enum EQU_CTRL {
+            field EQU_CTRL 6:5 -> _ as try enum EQU_CTRL {
                 /// Equalization disabled
                 disabled: 0,
                 /// Single pass equalization
@@ -454,11 +453,11 @@ device Device {
                 dual_pass: 2,
             },
             /// Do not fill the RX FIFO with data if the CS is threshold (see Section 5.5.9 CS blanking).
-            field CS_BLANKING 4 RW -> bool,
+            field CS_BLANKING 4,
             /// Enable the antenna switching (see Section 5.5.10 Antenna switching).
-            field AS_ENABLE 3 RW -> bool,
+            field AS_ENABLE 3,
             /// Set the measurement time.
-            field AS_MEAS_TIME 2:0 RW -> uint,
+            field AS_MEAS_TIME 2:0,
         },
     },
     /// Clock recovery 2
@@ -469,14 +468,14 @@ device Device {
             size-bytes: 1,
         
             /// Clock recovery slow loop gain (log2).
-            field CLK_REC_P_GAIN_SLOW 7:5 RW -> uint,
+            field CLK_REC_P_GAIN_SLOW 7:5,
             /// Symbol timing recovery algorithm selection
-            field CLK_REC_ALGO_SEL 4 RW -> uint as enum CLK_REC_ALGO_SEL {
+            field CLK_REC_ALGO_SEL 4 -> _ as enum CLK_REC_ALGO_SEL {
                 DLL: 0,
                 PLL: 1,
             },
             /// Set the integral slow gain for symbol timing recovery (PLL mode only).
-            field CLK_REC_I_GAIN_SLOW 3:0 RW -> uint,
+            field CLK_REC_I_GAIN_SLOW 3:0,
         },
     },
     /// Clock recovery 1
@@ -487,14 +486,14 @@ device Device {
             size-bytes: 1,
         
             /// Clock recovery fast loop gain (log2).
-            field CLK_REC_P_GAIN_FAST 7:5 RW -> uint,
+            field CLK_REC_P_GAIN_FAST 7:5,
             /// Post filter length
-            field PstFlt_Len 4 RW -> uint as enum PstFlt_Len {
+            field PstFlt_Len 4 -> _ as enum PstFlt_Len {
                 symbols8: 0,
                 symbols16: 1,
             },
             /// Set the integral fast gain for symbol timing recovery (PLL mode only).
-            field CLK_REC_I_GAIN_FAST 3:0 RW -> uint,
+            field CLK_REC_I_GAIN_FAST 3:0,
         },
     },
     /// Packet control 6
@@ -505,9 +504,9 @@ device Device {
             size-bytes: 2,
         
             /// The number of bits used for the SYNC field in the packet.
-            field SYNC_LEN 15:10 RW -> uint,
+            field SYNC_LEN 15:10,
             /// The number of '01 or '10' of the preamble of the packet.
-            field PREAMBLE_LEN 9:0 RW -> uint,
+            field PREAMBLE_LEN 9:0,
         },
     },
     /// Packet control 4
@@ -518,12 +517,12 @@ device Device {
             size-bytes: 1,
         
             /// The number of bytes used for the length field.
-            field LEN_WID 7 RW -> uint as enum LEN_WID {
+            field LEN_WID 7 -> _ as enum LEN_WID {
                 bytes1: 0,
                 bytes2: 1,
             },
             /// Include the ADDRESS field in the packet.
-            field ADDRESS_LEN 3 RW -> bool,
+            field ADDRESS_LEN 3,
         },
     },
     /// Packet control 3
@@ -534,23 +533,23 @@ device Device {
             size-bytes: 1,
         
             /// The number of bytes used for the length field.
-            field PCKT_FRMT 7:6 RW -> uint as enum PacketFormat {
+            field PCKT_FRMT 7:6 -> _ as enum PacketFormat {
                 basic: 0,
                 ieee802_15_4g: 1,
                 uart_ota: 2,
                 stack: 3,
             },
-            field RX_MODE 5:4 RW -> uint as try enum RX_MODE {
+            field RX_MODE 5:4 -> _ as try enum RX_MODE {
                 normal: 0,
                 direct_through_fifo: 1,
                 direct_through_gpio: 2,
             },
             /// Select the symbol mapping for 4(G)FSK.
-            field FSK4_SYM_SWAP 3 RW -> bool,
+            field FSK4_SYM_SWAP 3,
             /// Select the transmission order between MSB and LSB.
-            field BYTE_SWAP 2 RW -> bool,
+            field BYTE_SWAP 2,
             /// Select the preamble pattern.
-            field PREAMBLE_SEL 1:0 RW -> uint,
+            field PREAMBLE_SEL 1:0,
         },
     },
     /// Packet control 2
@@ -561,7 +560,7 @@ device Device {
             size-bytes: 1,
         
             /// This is the FCS type in header field of 802.15.4g packet.
-            field FCS_TYPE_4G 5 RW -> bool,
+            field FCS_TYPE_4G 5,
             /// - If the 802.15.4 mode is enabled, this is the FCS type in
             /// header field of 802.15.4g packet. Select the FEC type of
             /// 802.15.4g packet:
@@ -569,18 +568,18 @@ device Device {
             ///  - 1: RSC.
             /// - If the UART packet is enabled, this is the value of the
             /// STOP_BIT.
-            field FEC_TYPE_4G_OR_STOP_BIT 4 RW -> bool,
+            field FEC_TYPE_4G_OR_STOP_BIT 4,
             /// - If the 802.15.4 mode is enabled, 1: enable the interleaving
             /// of 802.15.4g packet.
             /// - If the UART packet is enabled, this is the value of the
             /// START_BIT.
-            field INT_EN_4G_OR_START_BIT 3 RW -> bool,
+            field INT_EN_4G_OR_START_BIT 3,
             /// Enable the 3-out-of-6 encoding/decoding.
-            field MBUS_3OF6_EN 2 RW -> bool,
+            field MBUS_3OF6_EN 2,
             /// Enable the Manchester encoding/decoding.
-            field MANCHESTER_EN 1 RW -> bool,
+            field MANCHESTER_EN 1,
             /// Packet length mode.
-            field FIX_VAR_LEN 0 RW -> uint as enum FIX_VAR_LEN {
+            field FIX_VAR_LEN 0 -> _ as enum FIX_VAR_LEN {
                 fixed: 0,
                 /// in variable mode the field LEN_WID of PCKTCTRL3 register must be configured
                 variable: 1,
@@ -594,7 +593,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field CRC_MODE 7:5 RW -> uint as try enum CRC_MODE {
+            field CRC_MODE 7:5 -> _ as try enum CRC_MODE {
                 no_crc: 0,
                 crc_poly_0x07: 1,
                 crc_poly_0x8005: 2,
@@ -603,8 +602,8 @@ device Device {
                 crc_poly_0x04C011BB7: 5,
             },
             /// Enable the whitening mode.
-            field WHIT_EN 4 RW -> bool,
-            field TxSource 3:2 RW -> uint as enum TxSource {
+            field WHIT_EN 4,
+            field TxSource 3:2 -> _ as enum TxSource {
                 normal: 0,
                 direct_through_fifo: 1,
                 direct_through_gpio: 2,
@@ -615,9 +614,9 @@ device Device {
             ///  - true: select the secondary SYNC word
             /// - In rx mode:
             ///  - true: enable the dual SYNC word detection mode
-            field SECOND_SYNC_SEL 1 RW -> bool,
+            field SECOND_SYNC_SEL 1,
             /// Enable the FEC encoding in TX or the Viterbi decoding in RX.
-            field FEC_EN 0 RW -> bool,
+            field FEC_EN 0,
         },
     },
     /// Length of packet in bytes.
@@ -627,7 +626,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 2,
         
-            field value 15:0 RW -> uint,
+            field value 15:0,
         },
     },
     /// SYNC word
@@ -637,7 +636,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 4,
         
-            field value 31:0 RW -> uint,
+            field value 31:0,
         },
     },
     register QI {
@@ -647,11 +646,11 @@ device Device {
             size-bytes: 1,
         
             /// SQI threshold.
-            field SQI_TH 7:5 RW -> uint,
+            field SQI_TH 7:5,
             /// PQI threshold.
-            field PQI_TH 4:1 RW -> uint,
+            field PQI_TH 4:1,
             /// Enable the SQI check.
-            field SQI_EN 0 RW -> bool,
+            field SQI_EN 0,
         },
     },
     /// Set the packet postamble length.
@@ -661,7 +660,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     register PROTOCOL2 {
@@ -671,18 +670,18 @@ device Device {
             size-bytes: 1,
         
             /// Enable the CS value contributes to timeout disabling.
-            field CS_TIMEOUT_MASK 7 RW -> bool,
+            field CS_TIMEOUT_MASK 7,
             /// Enable the SQI value contributes to timeout disabling.
-            field SQI_TIMEOUT_MASK 6 RW -> bool,
+            field SQI_TIMEOUT_MASK 6,
             /// Enable the PQI value contributes to timeout disabling.
-            field PQI_TIMEOUT_MASK 5 RW -> bool,
+            field PQI_TIMEOUT_MASK 5,
             /// TX sequence number to be used when counting reset is required using the related command.
-            field TX_SEQ_NUM_RELOAD 4:3 RW -> uint,
+            field TX_SEQ_NUM_RELOAD 4:3,
             /// - 0: select the almost empty/full control for TX FIFO.
             /// - 1: select the almost empty/full control for RX FIFO.
-            field FIFO_GPIO_OUT_MUX_SEL 2 RW -> bool,
+            field FIFO_GPIO_OUT_MUX_SEL 2,
             /// Set the LDC timer multiplier factor
-            field LDC_TIMER_MULT 1:0 RW -> uint as enum LDC_TIMER_MULT {
+            field LDC_TIMER_MULT 1:0 -> _ as enum LDC_TIMER_MULT {
                 x1: 0,
                 x2: 1,
                 x4: 2,
@@ -697,21 +696,21 @@ device Device {
             size-bytes: 1,
         
             /// Enable the Low Duty Cycle mode.
-            field LDC_MODE 7 RW -> bool,
+            field LDC_MODE 7,
             /// Enable the LDC timer reload mode.
-            field LDC_RELOAD_ON_SYNC 6 RW -> bool,
+            field LDC_RELOAD_ON_SYNC 6,
             /// Enable the piggybacking.
-            field PIGGYBACKING 5 RW -> bool,
+            field PIGGYBACKING 5,
             /// Enable the RX sniff timer.
-            field FAST_CS_TERM_EN 4 RW -> bool,
+            field FAST_CS_TERM_EN 4,
             /// Enable the reload of the back-off random generator seed using the value written in the BU_COUNTER_SEED.
-            field SEED_RELOAD 3 RW -> bool,
+            field SEED_RELOAD 3,
             /// Enable the CSMA channel access mode.
-            field CSMA_ON 2 RW -> bool,
+            field CSMA_ON 2,
             /// Enable the CSMA persistent mode (no back-off cycles).
-            field CSMA_PERS_ON 1 RW -> bool,
+            field CSMA_PERS_ON 1,
             /// Enable the automatic packet filtering control.
-            field AUTO_PCKT_FLT 0 RW -> bool,
+            field AUTO_PCKT_FLT 0,
         },
     },
     register PROTOCOL0 {
@@ -721,13 +720,13 @@ device Device {
             size-bytes: 1,
         
             /// Max. number of re-TX (from 0 to 15)(0: re-transmission is not performed).
-            field NMAX_RETX 7:4 RW -> uint,
+            field NMAX_RETX 7:4,
             /// Field NO_ACK=1 on transmitted packet.
-            field NACK_TX 3 RW -> bool,
+            field NACK_TX 3,
             /// Enable the automatic acknowledgment if packet received request.
-            field AUTO_ACK 2 RW -> bool,
+            field AUTO_ACK 2,
             /// Enable the persistent RX mode.
-            field PERS_RX 1 RW -> bool,
+            field PERS_RX 1,
         },
     },
     /// Set the RX FIFO almost full threshold.
@@ -737,7 +736,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RX_AFTHR 6:0 RW -> uint,
+            field RX_AFTHR 6:0,
         },
     },
     /// Set the RX FIFO almost empty threshold.
@@ -747,7 +746,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RX_AETHR 6:0 RW -> uint,
+            field RX_AETHR 6:0,
         },
     },
     /// Set the TX FIFO almost full threshold.
@@ -757,7 +756,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field TX_AFTHR 6:0 RW -> uint,
+            field TX_AFTHR 6:0,
         },
     },
     /// Set the TX FIFO almost empty threshold.
@@ -767,7 +766,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field TX_AETHR 6:0 RW -> uint,
+            field TX_AETHR 6:0,
         },
     },
     /// Packet filter options
@@ -778,17 +777,17 @@ device Device {
             size-bytes: 1,
         
             /// Logical Boolean function applied to CS/SQI/PQI values: 1: OR, 0: AND.
-            field RX_TIMEOUT_AND_OR_SEL 6 RW -> bool,
+            field RX_TIMEOUT_AND_OR_SEL 6,
             /// RX packet accepted if its source field matches with RX_SOURCE_ADDR register
-            field SOURCE_ADDR_FLT 4 RW -> bool,
+            field SOURCE_ADDR_FLT 4,
             /// RX packet accepted if its source field matches with BROADCAST_ADDR register.
-            field DEST_VS_BROADCAST_ADDR 3 RW -> bool,
+            field DEST_VS_BROADCAST_ADDR 3,
             /// RX packet accepted if its destination address matches with MULTICAST_ADDR register.
-            field DEST_VS_MULTICAST_ADDR 2 RW -> bool,
+            field DEST_VS_MULTICAST_ADDR 2,
             /// RX packet accepted if its destination address matches with RX_SOURCE_ADDR register.
-            field DEST_VS_SOURCE_ADDR 1 RW -> bool,
+            field DEST_VS_SOURCE_ADDR 1,
             /// Packet discarded if CRC is not valid.
-            field CRC_FLT 0 RW -> bool,
+            field CRC_FLT 0,
         },
     },
     /// Mask register for source address filtering.
@@ -798,7 +797,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RX_SOURCE_MASK 7:0 RW -> uint,
+            field RX_SOURCE_MASK 7:0,
         },
     },
     /// If dual sync mode enabled: dual SYNC word byte 3, Otherwise RX packet source or TX packet destination field.
@@ -808,7 +807,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RX_SOURCE_ADDR_OR_DUAL_SYNC3 7:0 RW -> uint,
+            field RX_SOURCE_ADDR_OR_DUAL_SYNC3 7:0,
         },
     },
     /// If dual sync mode enabled: dual SYNC word byte 2, Broadcast address.
@@ -818,7 +817,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field BROADCAST_ADDR_OR_DUAL_SYNC2 7:0 RW -> uint,
+            field BROADCAST_ADDR_OR_DUAL_SYNC2 7:0,
         },
     },
     /// If dual sync mode enabled: dual SYNC word byte 1, Multicast address.
@@ -828,7 +827,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field MULTICAST_ADDR_OR_DUAL_SYNC1 7:0 RW -> uint,
+            field MULTICAST_ADDR_OR_DUAL_SYNC1 7:0,
         },
     },
     /// If dual sync mode enabled: dual SYNC word byte 0, Tx packet source or RX packet destination field.
@@ -838,7 +837,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field TX_SOURCE_ADDR_OR_DUAL_SYNC0 7:0 RW -> uint,
+            field TX_SOURCE_ADDR_OR_DUAL_SYNC0 7:0,
         },
     },
     /// Counter for RX timer.
@@ -848,7 +847,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RX_TIMER_CNTR 7:0 RW -> uint,
+            field RX_TIMER_CNTR 7:0,
         },
     },
     /// Prescaler for RX timer.
@@ -858,7 +857,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RX_TIMER_PRESC 7:0 RW -> uint,
+            field RX_TIMER_PRESC 7:0,
         },
     },
     /// Prescaler for wake up timer.
@@ -868,7 +867,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field LDC_TIMER_PRESC 7:0 RW -> uint,
+            field LDC_TIMER_PRESC 7:0,
         },
     },
     /// Counter for wake up timer.
@@ -878,7 +877,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field LDC_TIMER_CNTR 7:0 RW -> uint,
+            field LDC_TIMER_CNTR 7:0,
         },
     },
     /// Prescaler value for reload operation of wake up timer.
@@ -888,7 +887,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field LDC_RELOAD_PRSC 7:0 RW -> uint,
+            field LDC_RELOAD_PRSC 7:0,
         },
     },
     /// Counter value for reload operation of wake up timer.
@@ -898,7 +897,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field LDC_RELOAD_CNTR 7:0 RW -> uint,
+            field LDC_RELOAD_CNTR 7:0,
         },
     },
     /// The seed for the random generator used to apply the CSMA algorithm.
@@ -908,7 +907,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 2,
         
-            field BU_CNTR_SEED 15:0 RW -> uint,
+            field BU_CNTR_SEED 15:0,
         },
     },
     register CSMA_CONF1 {
@@ -918,9 +917,9 @@ device Device {
             size-bytes: 1,
         
             /// Prescaler value for the back-off unit BU.
-            field BU_PRSC 7:2 RW -> uint,
+            field BU_PRSC 7:2,
             /// Multiplier for the Tcca timer.
-            field CCA_PERIOD 1:0 RW -> uint as enum CcaPeriod {
+            field CCA_PERIOD 1:0 -> _ as enum CcaPeriod {
                 /// A period of 64 bits
                 Bits64: 0,
                 /// A period of 128 bits
@@ -939,9 +938,9 @@ device Device {
             size-bytes: 1,
         
             /// The number of time in which the listen operation is performed.
-            field CCA_LEN 7:4 RW -> uint,
+            field CCA_LEN 7:4,
             /// Max number of back-off cycles.
-            field NBACKOFF_MAX 2:0 RW -> uint,
+            field NBACKOFF_MAX 2:0,
         },
     },
     /// Enable the routing of the interrupt flag on the configured IRQ GPIO.
@@ -952,56 +951,56 @@ device Device {
             size-bytes: 4,
         
             /// RX data ready
-            field RX_DATA_READY 0 RW -> bool,
+            field RX_DATA_READY 0,
             /// RX data discarded (upon filtering)
-            field RX_DATA_DISC 1 RW -> bool,
+            field RX_DATA_DISC 1,
             /// TX data sent
-            field TX_DATA_SENT 2 RW -> bool,
+            field TX_DATA_SENT 2,
             /// Max. re-TX reached
-            field MAX_RE_TX_REACH 3 RW -> bool,
+            field MAX_RE_TX_REACH 3,
             /// CRC error
-            field CRC_ERROR 4 RW -> bool,
+            field CRC_ERROR 4,
             /// TX FIFO underflow/overflow error
-            field TX_FIFO_ERROR 5 RW -> bool,
+            field TX_FIFO_ERROR 5,
             /// RX FIFO underflow/overflow error
-            field RX_FIFO_ERROR 6 RW -> bool,
+            field RX_FIFO_ERROR 6,
             /// TX FIFO almost full
-            field TX_FIFO_ALMOST_FULL 7 RW -> bool,
+            field TX_FIFO_ALMOST_FULL 7,
             /// TX FIFO almost empty
-            field TX_FIFO_ALMOST_EMPTY 8 RW -> bool,
+            field TX_FIFO_ALMOST_EMPTY 8,
             /// RX FIFO almost full
-            field RX_FIFO_ALMOST_FULL 9 RW -> bool,
+            field RX_FIFO_ALMOST_FULL 9,
             /// RX FIFO almost empty
-            field RX_FIFO_ALMOST_EMPTY 10 RW -> bool,
+            field RX_FIFO_ALMOST_EMPTY 10,
             /// Max. number of back-off during CCA
-            field MAX_BO_CCA_REACH 11 RW -> bool,
+            field MAX_BO_CCA_REACH 11,
             /// Valid preamble detected
-            field VALID_PREAMBLE 12 RW -> bool,
+            field VALID_PREAMBLE 12,
             /// Sync word detected
-            field VALID_SYNC 13 RW -> bool,
+            field VALID_SYNC 13,
             /// RSSI above threshold (CS)
-            field RSSI_ABOVE_TH 14 RW -> bool,
+            field RSSI_ABOVE_TH 14,
             /// Wake-up timeout in LDCR mode
             /// 
             /// The interrupt flag is set (and consequently the interrupt request) only when the XO clock is available for the state
             /// machine. This time may be delayed compared to the actual timer expiration. However, the real time event can be sensed
             /// putting the end-of-counting signal on a GPIO output.
-            field WKUP_TIMEOUT_LDC 15 RW -> bool,
+            field WKUP_TIMEOUT_LDC 15,
             /// Ready
             /// 
             /// The interrupt flag is set each time the S2-LP goes to READY state and the XO has completed its setting transient (XO
             /// ready condition detected).
-            field READY 16 RW -> bool,
+            field READY 16,
             /// STANDBY state switching in progress
-            field STANDBY_DELAYED 17 RW -> bool,
+            field STANDBY_DELAYED 17,
             /// Low battery level
-            field LOW_BATT_LVL 18 RW -> bool,
+            field LOW_BATT_LVL 18,
             /// Power-on reset
-            field POR 19 RW -> bool,
+            field POR 19,
             /// RX timer timeout
-            field RX_TIMEOUT 28 RW -> bool,
+            field RX_TIMEOUT 28,
             /// Sniff timer timeout
-            field RX_SNIFF_TIMEOUT 29 RW -> bool,
+            field RX_SNIFF_TIMEOUT 29,
         },
     },
     /// Sniff timer configuration.
@@ -1011,7 +1010,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field RSSI_SETTLING_LIMIT 7:0 RW -> uint,
+            field RSSI_SETTLING_LIMIT 7:0,
         },
     },
     /// Output power level for 8th slot.
@@ -1021,7 +1020,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 7th slot.
@@ -1031,7 +1030,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 6th slot.
@@ -1041,7 +1040,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 5th slot.
@@ -1051,7 +1050,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 4th slot.
@@ -1061,7 +1060,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 3th slot.
@@ -1071,7 +1070,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 2nd slot.
@@ -1081,7 +1080,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     /// Output power level for 1st slot.
@@ -1091,7 +1090,7 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 6:0 RW -> uint,
+            field value 6:0,
         },
     },
     register PA_POWER0 {
@@ -1101,15 +1100,15 @@ device Device {
             size-bytes: 1,
         
             /// Enable the generation of the internal signal TX_DATA which is the input of the FIR. Needed when FIR_EN=1.
-            field DIG_SMOOTH_EN 7 RW -> bool,
+            field DIG_SMOOTH_EN 7,
             /// Configure the PA to send maximum output power. Power ramping is disable with this bit set to 1.
-            field PA_MAXDBM 6 RW -> bool,
+            field PA_MAXDBM 6,
             /// Enable the power ramping.
-            field PA_RAMP_EN 5 RW -> bool,
+            field PA_RAMP_EN 5,
             /// Set the step width (unit: 1/8 of bit period).
-            field PA_RAMP_STEP_LEN 4:3 RW -> uint,
+            field PA_RAMP_STEP_LEN 4:3,
             /// Final level for power ramping or selected output power index.
-            field PA_LEVEL_MAX_IDX 2:0 RW -> uint,
+            field PA_LEVEL_MAX_IDX 2:0,
         },
     },
     register PA_CONFIG1 {
@@ -1119,14 +1118,14 @@ device Device {
             size-bytes: 1,
         
             /// FIR configuration
-            field FIR_CFG 3:2 RW -> uint as try enum FIR_CFG {
+            field FIR_CFG 3:2 -> _ as try enum FIR_CFG {
                 filtering: 0,
                 ramping: 1,
                 /// (see Section 5.4.2.1 OOK smoothing)
                 switching: 2,
             },
             /// Enable FIR (see Section 5.4.2.1 OOK smoothing)
-            field FIR_EN 1 RW -> bool,
+            field FIR_EN 1,
         },
     },
     register PA_CONFIG0 {
@@ -1135,24 +1134,24 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field PA_DEGEN_TRIM_CODE_TH 7:6 RW -> uint as enum PA_DEGEN_TRIM_CODE_TH {
+            field PA_DEGEN_TRIM_CODE_TH 7:6 -> _ as enum PA_DEGEN_TRIM_CODE_TH {
                 code_threshold_418: 0,
                 code_threshold_439: 1,
                 code_threshold_465: 2,
                 code_threshold_485: 3,
             },
-            field PA_DEGEN_TRIM_CLAMP_VOLTAGE 5:4 RW -> uint as enum PA_DEGEN_TRIM_CLAMP_VOLTAGE {
+            field PA_DEGEN_TRIM_CLAMP_VOLTAGE 5:4 -> _ as enum PA_DEGEN_TRIM_CLAMP_VOLTAGE {
                 voltage_0_40: 0,
                 voltage_0_45: 1,
                 voltage_0_50: 2,
                 voltage_0_55: 3,
             },
             /// Enables the 'degeneration' mode that introduces a pre-distortion to linearize the power control curve.
-            field PA_DEGEN_ON 3 RW -> bool,
+            field PA_DEGEN_ON 3,
             /// During a TX operation, enables and starts the digital ASK calibrator.
-            field SAFE_ASK_CAL 2 RW -> bool,
+            field SAFE_ASK_CAL 2,
             /// PA bessel filter bandwidth (see Section 5.4.2.1 OOK smoothing).
-            field PA_FC 1:0 RW -> uint as enum PA_FC {
+            field PA_FC 1:0 -> _ as enum PA_FC {
                 /// 12.5 kHz (data rate 16.2 kbps)
                 khz12p5: 0,
                 /// 25 kHz (data rate 32 kbps)
@@ -1171,7 +1170,7 @@ device Device {
             size-bytes: 1,
         
             /// Enables increased DN current pulses to improve linearization of CP/PFD (see Table 37. Charge pump words).
-            field PLL_PFD_SPLIT_EN 2 RW -> bool,
+            field PLL_PFD_SPLIT_EN 2,
         },
     },
     register VCO_CONFIG {
@@ -1181,9 +1180,9 @@ device Device {
             size-bytes: 1,
         
             /// VCO amplitude calibration is skipped (external amplitude word forced on VCO).
-            field VCO_CALAMP_EXT_SEL 5 RW -> bool,
+            field VCO_CALAMP_EXT_SEL 5,
             /// VCO frequency calibration is skipped (external amplitude word forced on VCO).
-            field VCO_CALFREQ_EXT_SEL 4 RW -> bool,
+            field VCO_CALFREQ_EXT_SEL 4,
         },
     },
     register XO_RCO_CONF1 {
@@ -1193,7 +1192,7 @@ device Device {
             size-bytes: 1,
         
             /// Disable both dividers of digital clock (and reference clock for the SMPS) and IF-ADC clock.
-            field PD_CLKDIV 4 RW -> bool,
+            field PD_CLKDIV 4,
         },
     },
     register XO_RCO_CONF0 {
@@ -1202,18 +1201,18 @@ device Device {
         fields: fieldset _ {
             size-bytes: 1,
         
-            field EXT_REF 7 RW -> uint as enum EXT_REF {
+            field EXT_REF 7 -> _ as enum EXT_REF {
                 XO: 0,
                 XIN: 1,
             },
             /// Set the driver gm of the XO at start up.
-            field GM_CONF 6:4 RW -> uint,
+            field GM_CONF 6:4,
             /// Enable the the reference clock divider.
-            field REFDIV 3 RW -> bool,
+            field REFDIV 3,
             /// The 34.7 kHz signal must be supplied from any GPIO.
-            field EXT_RCO_OSC 1 RW -> bool,
+            field EXT_RCO_OSC 1,
             /// Enable the automatic RCO calibration.
-            field RCO_CALIBRATION 0 RW -> bool,
+            field RCO_CALIBRATION 0,
         },
     },
     register RCO_CALIBR_CONF3 {
@@ -1223,9 +1222,9 @@ device Device {
             size-bytes: 2,
         
             /// RWT word value for the RCO.
-            field RWT_IN 15:12 RW -> uint,
+            field RWT_IN 15:12,
             /// Part of RFB word value for RCO.
-            field RFB_IN 11:7 RW -> uint,
+            field RFB_IN 11:7,
         },
     },
     register PM_CONF4 {
@@ -1235,7 +1234,7 @@ device Device {
             size-bytes: 1,
         
             /// Disable the internal SMPS.
-            field EXT_SMPS 5 RW -> bool,
+            field EXT_SMPS 5,
         },
     },
     register PM_CONF3 {
@@ -1248,9 +1247,9 @@ device Device {
             /// FSW=Fdig/4)
             /// - 1: rate multiplier enabled (SMPS' switching frequency is
             /// FSW=KRM*Fdig/(2^15).
-            field KRM_EN 15 RW -> bool,
+            field KRM_EN 15,
             /// Sets the divider ratio of the rate multiplier (default: Fsw=Fdig/4)
-            field KRM 14:0 RW -> uint,
+            field KRM 14:0,
         },
     },
     register PM_CONF1 {
@@ -1260,9 +1259,9 @@ device Device {
             size-bytes: 1,
         
             /// Enable battery level detector circuit.
-            field BATTERY_LVL_EN 6 RW -> bool,
+            field BATTERY_LVL_EN 6,
             /// Set the battery level detector threshold
-            field SET_BLD_TH 5:4 RW -> uint as enum SET_BLD_TH {
+            field SET_BLD_TH 5:4 -> _ as enum SET_BLD_TH {
                 /// 2.7V
                 v2_7: 0,
                 /// 2.5V
@@ -1278,9 +1277,9 @@ device Device {
             /// - 1: SMPS output level depends upon the value in
             /// PM_CONFIG register just in TX state, while in RX state it
             /// is fixed to 1.4 V
-            field SMPS_LVL_MODE 3 RW -> bool,
+            field SMPS_LVL_MODE 3,
             /// Set to 0 (default value)
-            field BYPASS_LDO 2 RW -> bool,
+            field BYPASS_LDO 2,
         },
     },
     register PM_CONF0 {
@@ -1290,7 +1289,7 @@ device Device {
             size-bytes: 1,
         
             /// SMPS output voltage
-            field SET_SMPS_LVL 6:4 RW -> uint as try enum SET_SMPS_LVL {
+            field SET_SMPS_LVL 6:4 -> _ as try enum SET_SMPS_LVL {
                 /// 1.2V
                 v1_2: 1,
                 /// 1.3V
@@ -1307,7 +1306,7 @@ device Device {
                 v1_8: 7,
             },
             /// Select whether to retain the fifo in sleep
-            field SLEEP_MODE_SEL 0 RW -> uint as enum SLEEP_MODE_SEL {
+            field SLEEP_MODE_SEL 0 -> _ as enum SLEEP_MODE_SEL {
                 /// Sleep A
                 without_fifo_retention: 0,
                 /// Sleep B
@@ -1318,29 +1317,31 @@ device Device {
     register MC_STATE1 {
         address: 141,
         reset: 82,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// RCO calibration successfully terminated.
-            field RCO_CAL_OK 4 RW -> bool,
+            field RCO_CAL_OK 4,
             /// Currently selected antenna.
-            field ANT_SEL 3 RW -> bool,
+            field ANT_SEL 3,
             /// TX FIFO is full.
-            field TX_FIFO_FULL 2 RW -> bool,
+            field TX_FIFO_FULL 2,
             /// RX FIFO is empty.
-            field RX_FIFO_EMPTY 1 RW -> bool,
+            field RX_FIFO_EMPTY 1,
             /// RCO calibrator error.
-            field ERROR_LOCK 0 RW -> bool,
+            field ERROR_LOCK 0,
         },
     },
     register MC_STATE0 {
         address: 142,
         reset: 7,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// Current state
-            field STATE 7:1 RW -> uint as try enum STATE {
+            field STATE 7:1 -> _ as try enum STATE {
                 /// No wake-up timer active
                 STANDBY: 2,
                 /// Wake-up timer active, no FIFO retention
@@ -1363,246 +1364,269 @@ device Device {
                 WAIT_SLEEP: 124,
             },
             /// XO is operating.
-            field XO_ON 0 RW -> bool,
+            field XO_ON 0,
         },
     },
     /// Number of elements in TX FIFO.
     register TX_FIFO_STATUS {
         address: 143,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// Number of elements in TX FIFO.
-            field N_ELEM_TXFIFO 7:0 RW -> uint,
+            field N_ELEM_TXFIFO 7:0,
         },
     },
     /// Number of elements in RX FIFO.
     register RX_FIFO_STATUS {
         address: 144,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// Number of elements in RX FIFO.
-            field N_ELEM_RXFIFO 7:0 RW -> uint,
+            field N_ELEM_RXFIFO 7:0,
         },
     },
     register RCO_CALIBR_OUT4 {
         address: 148,
         reset: 112,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// RWT word from internal RCO calibrator.
-            field RWT_OUT 7:4 RW -> uint,
+            field RWT_OUT 7:4,
             /// RFB word (MSB [4:1]) from internal RCO calibrator.
-            field RFB_OUT 3:0 RW -> uint,
+            field RFB_OUT 3:0,
         },
     },
     register RCO_CALIBR_OUT3 {
         address: 149,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// RFB word (LSB [0]) from internal RCO calibrator.
-            field RFB_OUT 7 RW -> uint,
+            field RFB_OUT 7,
         },
     },
     register VCO_CALIBR_OUT1 {
         address: 153,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// VCO magnitude calibration output word (binary coding internally converted from thermometric coding).
-            field VCO_CAL_AMP_OUT 3:0 RW -> uint,
+            field VCO_CAL_AMP_OUT 3:0,
         },
     },
     register VCO_CALIBR_OUT0 {
         address: 154,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// VCO Cbank frequency calibration output word (binary coding internally converted from thermometric coding).
-            field VCO_CAL_FREQ_OUT 6:0 RW -> uint,
+            field VCO_CAL_FREQ_OUT 6:0,
         },
     },
     register TX_PCKT_INFO {
         address: 156,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// Current TX packet sequence number.
-            field TX_SEQ_NUM 5:4 RW -> uint,
+            field TX_SEQ_NUM 5:4,
             /// Number of re-transmissions done for the last TX packet.
-            field N_RETX 3:0 RW -> uint,
+            field N_RETX 3:0,
         },
     },
     register RX_PCKT_INFO {
         address: 157,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// NACK field of the received packet.
-            field NACK_RX 2 RW -> bool,
+            field NACK_RX 2,
             /// Sequence number of the received packet.
-            field RX_SEQ_NUM 1:0 RW -> uint,
+            field RX_SEQ_NUM 1:0,
         },
     },
     /// AFC corrected value.
     register AFC_CORR {
         address: 158,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// PQI value of the received packet.
     register LINK_QUALIF2 {
         address: 159,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// PQI value of the received packet.
-            field PQI 7:0 RW -> uint,
+            field PQI 7:0,
         },
     },
     register LINK_QUALIF1 {
         address: 160,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// Carrier sense indication.
-            field CS 7 RW -> bool,
+            field CS 7,
             /// SQI value of the received packet.
-            field SQI 6:0 RW -> uint,
+            field SQI 6:0,
         },
     },
     /// RSSI level captured at the end of the SYNC word detection of the received packet.
     register RSSI_LEVEL {
         address: 162,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
             /// The measured RSSI is in steps of 1 dB, from 0 to 255 (1 byte value) and it is offset in such a way that
             /// the number 0 corresponds to -146 dBm, so the register value can be converted in dBm by subtracting 146.
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// The length of the packet received.
     register RX_PCKT_LEN {
         address: 164,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 2,
         
-            field value 15:0 RW -> uint,
+            field value 15:0,
         },
     },
     /// CRC field 3 of the received packet.
     register CRC_FIELD3 {
         address: 166,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// CRC field 2 of the received packet.
     register CRC_FIELD2 {
         address: 167,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// CRC field 1 of the received packet.
     register CRC_FIELD1 {
         address: 168,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// CRC field 0 of the received packet.
     register CRC_FIELD0 {
         address: 169,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// Source address field of the received packet.
     register RX_ADDRE_FIELD1 {
         address: 170,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// Destination address field of the received packet.
     register RX_ADDRE_FIELD0 {
         address: 171,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// RSSI level of the received packet, which supports continuous fast SPI reading.
     register RSSI_LEVEL_RUN {
         address: 239,
         reset: 0,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field value 7:0 RW -> uint,
+            field value 7:0,
         },
     },
     /// S2-LP part number
     register DEVICE_INFO1 {
         address: 240,
         reset: 3,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field PARTNUM 7:0 RW -> uint,
+            field PARTNUM 7:0,
         },
     },
     /// S2-LP version number
     register DEVICE_INFO0 {
         address: 241,
         reset: 193,
+        access: RO,
         fields: fieldset _ {
             size-bytes: 1,
         
-            field VERSION 7:0 RW -> uint,
+            field VERSION 7:0,
         },
     },
     /// Interrupt status register
     register IRQ_STATUS {
         address: 250,
         reset: 591104,
+        access: RO,
         fields: IRQ_MASK,
     },
 }
