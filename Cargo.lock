@@ -80,9 +80,9 @@ dependencies = [
 
 [[package]]
 name = "askama"
-version = "0.15.6"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b8246bcbf8eb97abef10c2d92166449680d41d55c0fc6978a91dec2e3619608"
+checksum = "f1bf825125edd887a019d0a3a837dcc5499a68b0d034cc3eb594070c3e18addc"
 dependencies = [
  "askama_macros",
  "itoa",
@@ -93,9 +93,9 @@ dependencies = [
 
 [[package]]
 name = "askama_derive"
-version = "0.15.6"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f9670bc84a28bb3da91821ef74226949ab63f1265aff7c751634f1dd0e6f97c"
+checksum = "e1c7065972a130eafa84215f21352ae15b4a7393da48c1f5e103904490736738"
 dependencies = [
  "askama_parser",
  "memchr",
@@ -107,18 +107,18 @@ dependencies = [
 
 [[package]]
 name = "askama_macros"
-version = "0.15.6"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0756b45480437dded0565dfc568af62ccce146fb6cfe902e808ba86e445f44f"
+checksum = "0e23b1d2c4bd39a41971f6124cef4cc6fd0540913ecb90919b69ab3bbe44ae1a"
 dependencies = [
  "askama_derive",
 ]
 
 [[package]]
 name = "askama_parser"
-version = "0.15.6"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d0af3691ba3af77949c0b5a3925444b85cb58a0184cc7fec16c68ba2e7be868"
+checksum = "7db09fde9143e7ac4513358fb32ee32847125b63b18ea715afd487956da715da"
 dependencies = [
  "rustc-hash",
  "unicode-ident",
@@ -136,6 +136,18 @@ name = "bitflags"
 version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+
+[[package]]
+name = "bumpalo"
+version = "3.20.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+
+[[package]]
+name = "cfg-if"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "chumsky"
@@ -198,9 +210,9 @@ checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
 
 [[package]]
 name = "convert_case"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "633458d4ef8c78b72454de2d54fd6ab2e60f9e02be22f3c6104cdc8a4e0fceb9"
+checksum = "affbf0190ed2caf063e3def54ff444b449371d55c58e513a95ab98eca50adb49"
 dependencies = [
  "unicode-segmentation",
 ]
@@ -238,8 +250,9 @@ dependencies = [
 
 [[package]]
 name = "device-driver"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0a8ab91381d355ae7e2d29da1e58ef68d8918dcc40a656f833c83dc34ac4484"
 dependencies = [
  "defmt",
  "device-driver-macros",
@@ -249,8 +262,9 @@ dependencies = [
 
 [[package]]
 name = "device-driver-codegen"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "939901ae8c5818a8154fe8557a62dfa59cc89fc1166871edf7b88dccdeed8dd6"
 dependencies = [
  "askama",
  "clap",
@@ -262,19 +276,23 @@ dependencies = [
 
 [[package]]
 name = "device-driver-common"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "37b898e901ea590f6c1c82e28d0f570f855c14b4896022a19632860a34ffbdfa"
 dependencies = [
  "chumsky",
  "convert_case",
  "unicode-ident",
+ "web-time",
 ]
 
 [[package]]
 name = "device-driver-core"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7f4d3a51cba0850dab02a9ba0b9c904fb864537d0e321e52b4554bdbec8deaf"
 dependencies = [
+ "annotate-snippets",
  "clap",
  "device-driver-codegen",
  "device-driver-common",
@@ -285,13 +303,14 @@ dependencies = [
  "device-driver-parser",
  "itertools",
  "prettyplease",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
 name = "device-driver-diagnostics"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eead22c9db89a8defceed2a8ac305d0fc5b42e0fd6ee22f9485c626ed7fa1957"
 dependencies = [
  "annotate-snippets",
  "convert_case",
@@ -301,8 +320,9 @@ dependencies = [
 
 [[package]]
 name = "device-driver-lexer"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e8016a9ebdd829212b1739cd60ddaaedd5d6e37230476d8937ca1cfcd43960a5"
 dependencies = [
  "device-driver-common",
  "logos",
@@ -310,8 +330,9 @@ dependencies = [
 
 [[package]]
 name = "device-driver-lir"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b11ebc865ba3e7bdb2c0c7b7ecc278e92d7d243eb993c207dd2d68f91a8b721c"
 dependencies = [
  "convert_case",
  "device-driver-common",
@@ -321,20 +342,22 @@ dependencies = [
 
 [[package]]
 name = "device-driver-macros"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "94d947b4cf095fe24e513d0f0a84764ad1e0e49be3e4d322f8918811a91800dc"
 dependencies = [
  "clap",
  "device-driver-core",
  "device-driver-diagnostics",
  "proc-macro2",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
 name = "device-driver-mir"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2bb34734cd872defd6dc937ed03c4a59545a5425d86cadcb049a9be34f6e8a6"
 dependencies = [
  "clap",
  "convert_case",
@@ -347,8 +370,9 @@ dependencies = [
 
 [[package]]
 name = "device-driver-parser"
-version = "2.0.0-alpha.1"
-source = "git+https://github.com/diondokter/device-driver.git?rev=eeae7031dd466fa19290a8aefacd9317c9ca2c00#eeae7031dd466fa19290a8aefacd9317c9ca2c00"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "71f48e40fda846a09ae898ade69fc93bd0785726e6a3cecedc5a64dd90e80140"
 dependencies = [
  "chumsky",
  "device-driver-common",
@@ -471,6 +495,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
 
 [[package]]
+name = "futures-core"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+
+[[package]]
+name = "futures-task"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
+
+[[package]]
+name = "futures-util"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
+dependencies = [
+ "futures-core",
+ "futures-task",
+ "pin-project-lite",
+ "slab",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.15.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -495,9 +543,9 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 
 [[package]]
 name = "itertools"
-version = "0.14.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
+checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
 dependencies = [
  "either",
 ]
@@ -507,6 +555,17 @@ name = "itoa"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+
+[[package]]
+name = "js-sys"
+version = "0.3.104"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0e0c1080212aad755ea003d18543e8768dd432c48819efd73a7bf1e39b7a5a3a"
+dependencies = [
+ "cfg-if",
+ "futures-util",
+ "wasm-bindgen",
+]
 
 [[package]]
 name = "logos"
@@ -624,6 +683,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "once_cell"
+version = "1.21.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+
+[[package]]
 name = "once_cell_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -636,13 +701,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
-name = "prettyplease"
-version = "0.2.37"
+name = "pin-project-lite"
+version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+
+[[package]]
+name = "prettyplease"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
 dependencies = [
  "proc-macro2",
- "syn 2.0.119",
+ "syn 3.0.3",
 ]
 
 [[package]]
@@ -685,6 +756,12 @@ name = "rustc-hash"
 version = "2.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
+
+[[package]]
+name = "rustversion"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "s2lp"
@@ -740,6 +817,12 @@ dependencies = [
  "serde_core",
  "zmij",
 ]
+
+[[package]]
+name = "slab"
+version = "0.4.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "strsim"
@@ -818,6 +901,61 @@ name = "void"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6a02e4885ed3bc0f2de90ea6dd45ebcbb66dacffe03547fadbb0eeae2770887d"
+
+[[package]]
+name = "wasm-bindgen"
+version = "0.2.127"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b70935747edd64d89de3efa29d73789b806c15798f8e7dca4d8ac356b50ce70"
+dependencies = [
+ "cfg-if",
+ "once_cell",
+ "rustversion",
+ "wasm-bindgen-macro",
+ "wasm-bindgen-shared",
+]
+
+[[package]]
+name = "wasm-bindgen-macro"
+version = "0.2.127"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77775f8f3f7217702089053b94958f8f54061a3f663417df76e19cbdcca29bc1"
+dependencies = [
+ "quote",
+ "wasm-bindgen-macro-support",
+]
+
+[[package]]
+name = "wasm-bindgen-macro-support"
+version = "0.2.127"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e11d33f857dc2fb11b8bc75aee111aa9cbeb12cd9f25efd3d4c2a3dd4e235284"
+dependencies = [
+ "bumpalo",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+ "wasm-bindgen-shared",
+]
+
+[[package]]
+name = "wasm-bindgen-shared"
+version = "0.2.127"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ef64dbcc55df09c7e5a46182d181c2cfa3e925f3da937ea764728b4bbb9dcbf"
+dependencies = [
+ "unicode-ident",
+]
+
+[[package]]
+name = "web-time"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
+]
 
 [[package]]
 name = "windows-link"

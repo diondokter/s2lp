@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-device-driver = { git = "https://github.com/diondokter/device-driver.git", rev = "eeae7031dd466fa19290a8aefacd9317c9ca2c00", features = ["macros"]}
+device-driver = { version = "2.0.0", features = ["macros"]}
 embedded-hal = "1.0.0"
 embedded-hal-async = "1.0.0"
 defmt = { version = "1.1.1", optional = true }

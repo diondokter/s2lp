@@ -1,9 +1,10 @@
 device Device {
-    byte-order: BE,
+    default-byte-order: BE,
     register-address-type: u8,
     command-address-type: u8,
     buffer-address-type: u8,
     word-boundaries: "_:-: :bB:A1:1A:1a:a1:AAa",
+    default-access: RW,
 
     /// The TX and RX fifo. Writing writes to TX, reading reads from RX.
     buffer fifo {
