@@ -2,6 +2,11 @@
 name = "s2lp"
 version = "0.1.0"
 edition = "2021"
+description = "S2-lp embedded-hal driver"
+repository = "https://github.com/diondokter/s2lp"
+license = "MIT OR Apache-2.0"
+keywords = ["s2-lp", "ST", "Radio"]
+categories = ["no-std::no-alloc", "hardware-support"]
 
 [dependencies]
 device-driver = { version = "2.0.0", features = ["macros"]}

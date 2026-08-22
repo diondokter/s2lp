@@ -1,5 +1,9 @@
 # Rust driver for the S2-LP
 
+[![crates.io](https://img.shields.io/crates/v/s2lp.svg)](https://crates.io/crates/s2lp)
+[![crates.io](https://img.shields.io/crates/d/s2lp.svg)](https://crates.io/crates/s2lp)
+[![Documentation](https://docs.rs/s2lp/badge.svg)](https://docs.rs/s2lp)
+
 Parts of this driver have been translated from/inspired by the official ST driver.
 
 ## Features:
