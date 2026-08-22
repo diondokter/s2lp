@@ -23,7 +23,7 @@ where
 {
     /// Set the CSMA/CA mode used for sending packets.
     pub fn set_csma_ca(&mut self, mode: CsmaCaMode) -> Result<(), ErrorOf<Self>> {
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         use defmt::assert;
 
         let seed_reload = match mode {
@@ -225,7 +225,7 @@ where
         })?;
         self.ll().rssi_th().write(|reg| reg.set_value(65))?; // -85 dB
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::debug!("Packet type has been configured");
 
         let digital_frequency = self.state.digital_frequency;
@@ -271,7 +271,7 @@ where
         // Write all we can of the payload into the fifo now
         let initial_len = self.ll().fifo().write(payload)?;
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::debug!("Sending packet with len: {}", payload.len());
 
         // Start the tx process
@@ -311,7 +311,7 @@ where
         // Read the irq status to clear it
         self.ll().irq_status().read()?;
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::trace!("Starting receiver");
 
         // Start the rx process

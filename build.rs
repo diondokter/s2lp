@@ -1,3 +1,3 @@
 fn main() {
-    println!("cargo:rebuild-if-changed=device.yaml");
+    println!("cargo:rebuild-if-changed=device.ddsl");
 }

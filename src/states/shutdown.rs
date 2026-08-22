@@ -1,3 +1,4 @@
+use device_driver::Fieldset;
 use embedded_hal::{
     digital::{InputPin, OutputPin},
     spi::SpiDevice,
@@ -66,7 +67,7 @@ where
             });
         }
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::debug!("Resetting the radio");
 
         self.shutdown_pin.set_high().map_err(Error::Sdn)?;
@@ -74,25 +75,25 @@ where
         self.shutdown_pin.set_low().map_err(Error::Sdn)?;
 
         if self.gpio_number == GpioNumber::Gpio0 {
-            #[cfg(feature = "defmt-03")]
+            #[cfg(feature = "defmt")]
             defmt::trace!("Waiting for POR");
             self.gpio_pin.wait_for_high().await.map_err(Error::Gpio)?;
         } else {
-            #[cfg(feature = "defmt-03")]
+            #[cfg(feature = "defmt")]
             defmt::trace!("Waiting for reset delay");
             self.delay.delay_ms(2).await;
         }
 
         let mut this = self.cast_state(Ready::new(0));
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::trace!("Checking interface works");
         let version = this.ll().device_info_0().read()?.version();
         if version != 0xC1 {
             return Err(Error::Init);
         }
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::trace!("Setting correct radio config");
         // Set the gpio pin to irq mode since we use IRQs in the driver
         this.set_gpio_function(
@@ -176,7 +177,7 @@ where
                 (target + (digital_frequency as u64 / 2)) / digital_frequency as u64 - 65536
             } as u16;
 
-            #[cfg(feature = "defmt-03")]
+            #[cfg(feature = "defmt")]
             defmt::trace!(
                 "Selected datarate. Target: {}, found: {}",
                 config.datarate,
@@ -241,7 +242,7 @@ where
                     used_mantissa = if config.frequency_deviation.abs_diff(fdev)
                         < config.frequency_deviation.abs_diff(prev_fdev)
                     {
-                        #[cfg(feature = "defmt-03")]
+                        #[cfg(feature = "defmt")]
                         defmt::trace!(
                             "Selected frequency deviation. Target: {}, found: {}",
                             config.frequency_deviation,
@@ -249,7 +250,7 @@ where
                         );
                         mantissa
                     } else {
-                        #[cfg(feature = "defmt-03")]
+                        #[cfg(feature = "defmt")]
                         defmt::trace!(
                             "Selected frequency deviation. Target: {}, found: {}",
                             config.frequency_deviation,
@@ -349,7 +350,7 @@ where
             .pm_conf_0()
             .write(|reg| reg.set_sleep_mode_sel(SleepModeSel::WithFifoRetention))?;
 
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         defmt::debug!("Init done!");
 
         Ok(this)
@@ -463,9 +464,9 @@ fn compute_datarate(digital_frequency: u32, mantissa: u16, exponent: u8) -> u32 
             ((digital_frequency as u64 * (65536 + mantissa as u64)) >> (33 - e) as u64) as u32
         }
         15 => digital_frequency / (8 * mantissa as u32),
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         _ => defmt::panic!("Illegal exponent value"),
-        #[cfg(not(feature = "defmt-03"))]
+        #[cfg(not(feature = "defmt"))]
         _ => panic!("Illegal exponent value"),
     }
 }
@@ -496,14 +497,14 @@ fn compute_fdev(
             let denom = (1 << 19) * refdiv as u64 * band_factor as u64 * band_factor_div;
             (nom / denom) as _
         }
-        #[cfg(feature = "defmt-03")]
+        #[cfg(feature = "defmt")]
         _ => defmt::panic!("Illegal exponent value"),
-        #[cfg(not(feature = "defmt-03"))]
+        #[cfg(not(feature = "defmt"))]
         _ => panic!("Illegal exponent value"),
     }
 }
 
-fn search_channel_filter_bandwidth(target_bw: u32, dig_freq: u32) -> crate::ll::field_sets::ChFlt {
+fn search_channel_filter_bandwidth(target_bw: u32, dig_freq: u32) -> crate::ll::ChFlt {
     // Datasheet Table 44
     // Every unit is 100hz
     const CHANNEL_FILTER_WORDS: [u16; 90] = [
@@ -527,14 +528,14 @@ fn search_channel_filter_bandwidth(target_bw: u32, dig_freq: u32) -> crate::ll::
         .min_by_key(|(_, diff)| *diff)
         .unwrap_or_default();
 
-    #[cfg(feature = "defmt-03")]
+    #[cfg(feature = "defmt")]
     defmt::trace!(
         "Selected channel bandwidth. Target: {}, found: {}",
         target_bw,
         word_to_bandwidth(CHANNEL_FILTER_WORDS[best_index])
     );
 
-    let mut w = crate::ll::field_sets::ChFlt::new_zero();
+    let mut w = crate::ll::ChFlt::ZERO;
 
     w.set_ch_flt_e(best_index as u8 / 9);
     w.set_ch_flt_m(best_index as u8 % 9);

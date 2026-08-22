@@ -1,10 +1,11 @@
 //! Low level register and interface definitions
 
+use device_driver::FieldsetMetadata;
 use embedded_hal::spi::{Operation, SpiDevice};
 
-device_driver::create_device!(
-    device_name: Device,
-    manifest: "device.yaml"
+device_driver::compile!(
+    options: "--rust-defmt-feature=defmt",
+    manifest: "device.ddsl"
 );
 
 /// The SPI wrapper interface to the driver
@@ -22,16 +23,17 @@ impl<Spi> DeviceInterface<Spi> {
     }
 }
 
-impl<Spi: SpiDevice> device_driver::RegisterInterface for DeviceInterface<Spi> {
+impl<Spi: SpiDevice> device_driver::RegisterInterfaceBase for DeviceInterface<Spi> {
     type Error = DeviceError<Spi::Error>;
-
     type AddressType = u8;
+}
 
+impl<Spi: SpiDevice> device_driver::RegisterInterface for DeviceInterface<Spi> {
     fn write_register(
         &mut self,
         address: Self::AddressType,
-        _size_bits: u32,
-        data: &[u8],
+        data: &mut [u8],
+        _metadata: &FieldsetMetadata,
     ) -> Result<(), Self::Error> {
         Ok(embedded_hal::spi::SpiDevice::transaction(
             &mut self.spi,
@@ -45,8 +47,8 @@ impl<Spi: SpiDevice> device_driver::RegisterInterface for DeviceInterface<Spi> {
     fn read_register(
         &mut self,
         address: Self::AddressType,
-        _size_bits: u32,
         data: &mut [u8],
+        _metadata: &FieldsetMetadata,
     ) -> Result<(), Self::Error> {
         embedded_hal::spi::SpiDevice::transaction(
             &mut self.spi,
@@ -60,17 +62,19 @@ impl<Spi: SpiDevice> device_driver::RegisterInterface for DeviceInterface<Spi> {
     }
 }
 
-impl<Spi: SpiDevice> device_driver::CommandInterface for DeviceInterface<Spi> {
+impl<Spi: SpiDevice> device_driver::CommandInterfaceBase for DeviceInterface<Spi> {
     type Error = DeviceError<Spi::Error>;
     type AddressType = u8;
+}
 
+impl<Spi: SpiDevice> device_driver::CommandInterface for DeviceInterface<Spi> {
     fn dispatch_command(
         &mut self,
         address: Self::AddressType,
-        _size_bits_in: u32,
-        _input: &[u8],
-        _size_bits_out: u32,
+        _input: &mut [u8],
+        _input_metadata: &FieldsetMetadata,
         _output: &mut [u8],
+        _output_metadata: &FieldsetMetadata,
     ) -> Result<(), Self::Error> {
         Ok(embedded_hal::spi::SpiDevice::transaction(
             &mut self.spi,
@@ -79,13 +83,12 @@ impl<Spi: SpiDevice> device_driver::CommandInterface for DeviceInterface<Spi> {
     }
 }
 
-impl<Spi: SpiDevice> device_driver::BufferInterfaceError for DeviceInterface<Spi> {
+impl<Spi: SpiDevice> device_driver::BufferInterfaceBase for DeviceInterface<Spi> {
     type Error = DeviceError<Spi::Error>;
+    type AddressType = u8;
 }
 
 impl<Spi: SpiDevice> device_driver::BufferInterface for DeviceInterface<Spi> {
-    type AddressType = u8;
-
     fn write(
         &mut self,
         address: Self::AddressType,
@@ -93,8 +96,13 @@ impl<Spi: SpiDevice> device_driver::BufferInterface for DeviceInterface<Spi> {
     ) -> Result<usize, DeviceError<Spi::Error>> {
         let tx_free_space = loop {
             let mut tx_fifo_status = [0];
-            device_driver::RegisterInterface::read_register(self, 0x8F, 8, &mut tx_fifo_status)?;
-            let tx_fifo_status: field_sets::TxFifoStatus = tx_fifo_status.into();
+            device_driver::RegisterInterface::read_register(
+                self,
+                0x8F,
+                &mut tx_fifo_status,
+                &FieldsetMetadata::DEFAULT,
+            )?;
+            let tx_fifo_status: TxFifoStatus = tx_fifo_status.into();
 
             let space = 128 - tx_fifo_status.n_elem_txfifo();
 
@@ -123,8 +131,13 @@ impl<Spi: SpiDevice> device_driver::BufferInterface for DeviceInterface<Spi> {
     ) -> Result<usize, DeviceError<Spi::Error>> {
         let rx_available_space = loop {
             let mut rx_fifo_status = [0];
-            device_driver::RegisterInterface::read_register(self, 0x90, 8, &mut rx_fifo_status)?;
-            let rx_fifo_status: field_sets::RxFifoStatus = rx_fifo_status.into();
+            device_driver::RegisterInterface::read_register(
+                self,
+                0x90,
+                &mut rx_fifo_status,
+                &FieldsetMetadata::DEFAULT,
+            )?;
+            let rx_fifo_status: RxFifoStatus = rx_fifo_status.into();
 
             if rx_fifo_status.n_elem_rxfifo() > 0 {
                 break rx_fifo_status.n_elem_rxfifo();
@@ -151,7 +164,7 @@ impl<Spi: SpiDevice> device_driver::BufferInterface for DeviceInterface<Spi> {
 
 /// Low level interface error that wraps the SPI error
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct DeviceError<Spi>(pub Spi);
 
 impl<Spi> From<Spi> for DeviceError<Spi> {

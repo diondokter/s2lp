@@ -62,7 +62,7 @@ where
             // Figure out what's up
             let irq_status = self.ll().irq_status().read()?;
 
-            #[cfg(feature = "defmt-03")]
+            #[cfg(feature = "defmt")]
             defmt::trace!("RX wait interrupt: {}", irq_status);
 
             if irq_status.rx_data_disc()
@@ -97,7 +97,7 @@ where
                     .read(&mut self.state.rx_buffer[self.state.written..])?;
                 self.state.written += received;
 
-                #[cfg(feature = "defmt-03")]
+                #[cfg(feature = "defmt")]
                 defmt::trace!(
                     "Received {} bytes (total = {}) {:X}",
                     received,
@@ -140,7 +140,7 @@ where
 
 /// The result of an RX operation. This tells the reason why the operation stopped.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum RxResult<MetaData> {
     /// All went fine and the packet is received
     Ok {
@@ -167,7 +167,7 @@ pub enum RxResult<MetaData> {
 
 /// The mode of receiving
 #[derive(Debug)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum RxMode {
     /// Normal, default, receiving where the receiver will just be on
     Normal {
@@ -218,7 +218,7 @@ impl RxMode {
 
 /// Timeout settings for the receiver
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct RxTimeout {
     /// The amount of time after which the RX timer timeout happens
     pub timeout_us: u32,
@@ -246,7 +246,7 @@ impl RxTimeout {
             find_rx_timer_prescaler_and_counter(self.timeout_us, digital_frequency);
 
         if overflow {
-            #[cfg(feature = "defmt-03")]
+            #[cfg(feature = "defmt")]
             defmt::warn!(
                 "RX timeout ({=u32}) is longer than is supported. Max value is used (~3s)",
                 self.timeout_us
@@ -266,7 +266,7 @@ impl RxTimeout {
 
 /// The mask for the RX timer. It can prevent the timer from expiring in situations where it's not desired.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[repr(u8)]
 pub enum RxTimeoutMask {
     /// INTERNAL API:

@@ -4,14 +4,14 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-device-driver = { version = "1.0.1", default-features = false, features = ["yaml"] }
+device-driver = { version = "2.0.0", features = ["macros"]}
 embedded-hal = "1.0.0"
 embedded-hal-async = "1.0.0"
-defmt = { version = "0.3", optional = true }
+defmt = { version = "1.1.1", optional = true }
 embassy-futures = { version = "0.1.1", default-features = false }
 
 [features]
-defmt-03 = ["dep:defmt", "device-driver/defmt-03"]
+defmt = ["dep:defmt", "device-driver/defmt"]
 
 [dev-dependencies]
 embedded-hal-mock = { version = "0.11.1", features = ["embedded-hal-async"] }

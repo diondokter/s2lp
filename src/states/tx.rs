@@ -9,7 +9,7 @@ use crate::{ll::State, Error, ErrorOf, S2lp};
 
 use super::{Ready, Tx};
 
-#[cfg(feature = "defmt-03")]
+#[cfg(feature = "defmt")]
 use defmt::unreachable;
 
 impl<Spi, Sdn, Gpio, Delay, PF> S2lp<Tx<'_, PF>, Spi, Sdn, Gpio, Delay>
@@ -47,7 +47,7 @@ where
                         continue;
                     }
 
-                    #[cfg(feature = "defmt-03")]
+                    #[cfg(feature = "defmt")]
                     defmt::error!("TX wait timeout out in state: {}", state);
                 }
             }
@@ -55,7 +55,7 @@ where
             // Figure out what's up
             let irq_status = self.ll().irq_status().read()?;
 
-            #[cfg(feature = "defmt-03")]
+            #[cfg(feature = "defmt")]
             defmt::trace!("TX wait interrupt: {}", irq_status);
 
             if irq_status.tx_fifo_error() {
@@ -116,7 +116,7 @@ where
 
 /// The result of the TX operation
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum TxResult {
     /// All went fine and the packet is sent
     Ok,

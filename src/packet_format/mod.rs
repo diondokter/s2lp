@@ -67,7 +67,7 @@ pub(crate) trait RxMetaData: Debug + Clone {
 pub use crate::ll::CrcMode;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[repr(u8)]
 pub enum PreamblePattern {
     /// - `0101` for 2(G)FSK or OOK/ASK
@@ -89,7 +89,7 @@ pub enum PreamblePattern {
 /// If none of the address filters are set, then no filtering will be done on the address and
 /// all packets will be received.
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub struct PacketFilteringOptions {
     /// If true, packets with a bad CRC will be filtered out.
     /// Ignored if no CRC is enabled.
