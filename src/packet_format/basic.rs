@@ -104,7 +104,7 @@ impl PacketFormat for Basic {
             });
         }
 
-        // Set the packet lenght
+        // Set the packet length
         device
             .ll()
             .pckt_len()

@@ -222,7 +222,7 @@ impl RxMode {
 pub struct RxTimeout {
     /// The amount of time after which the RX timer timeout happens
     pub timeout_us: u32,
-    /// A mask to prevent the timout from aborting the RX
+    /// A mask to prevent the timeout from aborting the RX
     pub mask: RxTimeoutMask,
 }
 
@@ -270,7 +270,7 @@ impl RxTimeout {
 #[repr(u8)]
 pub enum RxTimeoutMask {
     /// INTERNAL API:
-    /// Disable the timeout fully. The RX will continue continuesly
+    /// Disable the timeout fully. The RX will continue continuously
     #[doc(hidden)]
     _NoTimeout = 0b0000,
     /// The RX timeout cannot be stopped. It

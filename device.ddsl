@@ -118,7 +118,7 @@ device Device {
                 /// Antenna switch signal used for antenna diversity
                 AntennaSwitch: 13,
                 /// Valid preamble detected flag
-                ValidPreableDetected: 14,
+                ValidPreambleDetected: 14,
                 /// Sync word detected flag
                 SyncWordDetected: 15,
                 /// RSSI above threshold (same indication of CS register)

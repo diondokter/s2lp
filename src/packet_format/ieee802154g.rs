@@ -104,7 +104,7 @@ impl PacketFormat for Ieee802154G {
             return Err(Error::BufferTooLarge);
         }
 
-        // Set the packet lenght
+        // Set the packet length
         device
             .ll()
             .pckt_len()

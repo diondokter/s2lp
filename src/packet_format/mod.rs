@@ -22,12 +22,12 @@ pub struct Uninitialized;
 trait SealedPacketFormat {}
 #[allow(async_fn_in_trait, private_bounds)]
 pub trait PacketFormat: SealedPacketFormat {
-    /// All the configuration paramters for the format
+    /// All the configuration parameters for the format
     type Config;
 
     /// All reception metadata specific for the format
     type RxMetaData: RxMetaData;
-    /// All transmission metada specific for the format
+    /// All transmission metadata specific for the format
     type TxMetaData;
 
     /// Configure the device to be in the correct packet format with the given config
