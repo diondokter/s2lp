@@ -8,76 +8,76 @@ device Device {
 
     /// The TX and RX fifo. Writing writes to TX, reading reads from RX.
     buffer fifo {
-        address: 255,
+        address: 0xFF,
     },
     /// Send the S2-LP to TX state for transmission.
     /// Valid from `READY` and `SYNTH_SETUP`.
     command TX {
-        address: 96,
+        address: 0x60,
     },
     /// Send the S2-LP to RX state for reception.
     /// Valid from `READY` and `SYNTH_SETUP`.
     command RX {
-        address: 97,
+        address: 0x61,
     },
     /// Go to READY state.
     /// Valid from `STANDBY`, `SLEEP` and `LOCK`.
     command READY {
-        address: 98,
+        address: 0x62,
     },
     /// Go to STANDBY state.
     /// Valid from `READY` and `SYNTH_SETUP`.
     command STANDBY {
-        address: 99,
+        address: 0x63,
     },
     /// Go to SLEEP state.
     /// Valid from `READY`, `SYNTH_SETUP` and `WAIT_SLEEP`.
     command SLEEP {
-        address: 100,
+        address: 0x64,
     },
     /// Go to LOCK state by using the RX configuration of the synthesizer.
     /// Valid from `READY` and `SYNTH_SETUP`.
     command LOCK_RX {
-        address: 101,
+        address: 0x65,
     },
     /// Go to LOCK state by using the TX configuration of the synthesizer.
     /// Valid from `READY` and `SYNTH_SETUP`.
     command LOCK_TX {
-        address: 102,
+        address: 0x66,
     },
     /// Exit from TX or RX states and go to READY state.
     /// Valid from `TX` and `RX`.
     command ABORT {
-        address: 103,
+        address: 0x67,
     },
     /// Reload the LDC timer with a pre-programmed value stored in registers.
     /// Valid from `ANY`.
     command LDC_RELOAD {
-        address: 104,
+        address: 0x68,
     },
     /// Reset the S2-LP state machine and registers values.
     /// Valid from `ANY`.
     command RESET {
-        address: 112,
+        address: 0x70,
     },
     /// Clean the RX FIFO.
     /// Valid from `ALL`.
     command FLUSH_RX_FIFO {
-        address: 113,
+        address: 0x71,
     },
     /// Clean the TX FIFO.
     /// Valid from `ALL`.
     command FLUSH_TX_FIFO {
-        address: 114,
+        address: 0x72,
     },
     /// Reload the packet sequence counter with the value stored in register.
     /// Valid from `ANY`.
     command SEQUENCE_UPDATE {
-        address: 115,
+        address: 0x73,
     },
     register GPIO_CONF[4 stride 1] {
-        address: 0,
-        reset: 10,
+        address: 0x00,
+        reset: 0x0A,
         fields: fieldset _ {
             size-bytes: 1,
             bit-overlap: allow,
@@ -169,8 +169,8 @@ device Device {
         },
     },
     register SYNT {
-        address: 5,
-        reset: 1108748130,
+        address: 0x05,
+        reset: 0x42162762,
         fields: fieldset _ {
             size-bytes: 4,
         
@@ -188,8 +188,8 @@ device Device {
     },
     /// Intermediate frequency setting for the analog RF synthesizer, default: 300 kHz, see Eq. (15).
     register IF_OFFSET_ANA {
-        address: 9,
-        reset: 42,
+        address: 0x09,
+        reset: 0x2A,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -198,8 +198,8 @@ device Device {
     },
     /// Intermediate frequency setting for the digital shift-to-baseband circuits, default: 300 kHz, see Eq. (15).
     register IF_OFFSET_DIG {
-        address: 10,
-        reset: 184,
+        address: 0x0A,
+        reset: 0xB8,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -208,8 +208,8 @@ device Device {
     },
     /// Channel spacing setting, see Eq. (16).
     register ChSpace {
-        address: 12,
-        reset: 63,
+        address: 0x0C,
+        reset: 0x3F,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -218,8 +218,8 @@ device Device {
     },
     /// Channel number. This value is multiplied by the channel spacing and added to the synthesizer base frequency to generate the actual RF carrier frequency, see Eq. (16).
     register ChNum {
-        address: 13,
-        reset: 0,
+        address: 0x0D,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -228,8 +228,8 @@ device Device {
     },
     /// The mantissa value of the data rate equation, see Eq. (14).
     register MOD4 {
-        address: 14,
-        reset: 33579,
+        address: 0x0E,
+        reset: 0x832B,
         fields: fieldset _ {
             size-bytes: 2,
         
@@ -237,8 +237,8 @@ device Device {
         },
     },
     register MOD2 {
-        address: 16,
-        reset: 119,
+        address: 0x10,
+        reset: 0x77,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -267,8 +267,8 @@ device Device {
         },
     },
     register MOD1 {
-        address: 17,
-        reset: 3,
+        address: 0x11,
+        reset: 0x03,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -284,8 +284,8 @@ device Device {
     },
     /// The mantissa value of the frequency deviation equation (see Eq. (10)).
     register MOD0 {
-        address: 18,
-        reset: 147,
+        address: 0x12,
+        reset: 0x93,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -294,8 +294,8 @@ device Device {
     },
     /// Receiver channel filter
     register ChFlt {
-        address: 19,
-        reset: 35,
+        address: 0x13,
+        reset: 0x23,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -307,8 +307,8 @@ device Device {
     },
     /// Automatic frequency compensation register 2
     register AFC2 {
-        address: 20,
-        reset: 200,
+        address: 0x14,
+        reset: 0xC8,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -324,8 +324,8 @@ device Device {
     },
     /// Automatic frequency compensation register 1
     register AFC1 {
-        address: 21,
-        reset: 24,
+        address: 0x15,
+        reset: 0x18,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -334,8 +334,8 @@ device Device {
     },
     /// Automatic frequency compensation register 0
     register AFC0 {
-        address: 22,
-        reset: 37,
+        address: 0x16,
+        reset: 0x25,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -347,8 +347,8 @@ device Device {
     },
     /// RSSI filter
     register RSSI_FLT {
-        address: 23,
-        reset: 227,
+        address: 0x17,
+        reset: 0xE3,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -369,8 +369,8 @@ device Device {
     },
     /// Signal detect threshold in 1 dB steps. The RSSI_TH can be converted in dBm using the formula RSSI_TH-146.
     register RSSI_TH {
-        address: 24,
-        reset: 40,
+        address: 0x18,
+        reset: 0x28,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -379,8 +379,8 @@ device Device {
     },
     /// Automatic gain control 4
     register AgcCtrl4 {
-        address: 26,
-        reset: 84,
+        address: 0x1A,
+        reset: 0x54,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -392,8 +392,8 @@ device Device {
     },
     /// Automatic gain control 3
     register AgcCtrl3 {
-        address: 27,
-        reset: 16,
+        address: 0x1B,
+        reset: 0x10,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -403,8 +403,8 @@ device Device {
     },
     /// Automatic gain control 2
     register AgcCtrl2 {
-        address: 28,
-        reset: 34,
+        address: 0x1C,
+        reset: 0x22,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -416,8 +416,8 @@ device Device {
     },
     /// Automatic gain control 1
     register AgcCtrl1 {
-        address: 29,
-        reset: 89,
+        address: 0x1D,
+        reset: 0x59,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -427,8 +427,8 @@ device Device {
     },
     /// Automatic gain control 0
     register AgcCtrl0 {
-        address: 30,
-        reset: 140,
+        address: 0x1E,
+        reset: 0x8C,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -439,8 +439,8 @@ device Device {
         },
     },
     register ANT_SELECT_CONF {
-        address: 31,
-        reset: 69,
+        address: 0x1F,
+        reset: 0x45,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -463,8 +463,8 @@ device Device {
     },
     /// Clock recovery 2
     register CLOCKREC2 {
-        address: 32,
-        reset: 192,
+        address: 0x20,
+        reset: 0xC0,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -481,8 +481,8 @@ device Device {
     },
     /// Clock recovery 1
     register CLOCKREC1 {
-        address: 33,
-        reset: 88,
+        address: 0x21,
+        reset: 0x58,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -499,8 +499,8 @@ device Device {
     },
     /// Packet control 6
     register PcktCtrl6 {
-        address: 43,
-        reset: 32784,
+        address: 0x2B,
+        reset: 0x8010,
         fields: fieldset _ {
             size-bytes: 2,
         
@@ -512,8 +512,8 @@ device Device {
     },
     /// Packet control 4
     register PcktCtrl4 {
-        address: 45,
-        reset: 0,
+        address: 0x2D,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -528,8 +528,8 @@ device Device {
     },
     /// Packet control 3
     register PcktCtrl3 {
-        address: 46,
-        reset: 32,
+        address: 0x2E,
+        reset: 0x20,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -555,8 +555,8 @@ device Device {
     },
     /// Packet control 2
     register PcktCtrl2 {
-        address: 47,
-        reset: 0,
+        address: 0x2F,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -589,8 +589,8 @@ device Device {
     },
     /// Packet control 1
     register PcktCtrl1 {
-        address: 48,
-        reset: 44,
+        address: 0x30,
+        reset: 0x2C,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -622,8 +622,8 @@ device Device {
     },
     /// Length of packet in bytes.
     register PcktLen {
-        address: 49,
-        reset: 20,
+        address: 0x31,
+        reset: 0x14,
         fields: fieldset _ {
             size-bytes: 2,
         
@@ -632,8 +632,8 @@ device Device {
     },
     /// SYNC word
     register SYNC {
-        address: 51,
-        reset: 2290649224,
+        address: 0x33,
+        reset: 0x88888888,
         fields: fieldset _ {
             size-bytes: 4,
         
@@ -641,8 +641,8 @@ device Device {
         },
     },
     register QI {
-        address: 55,
-        reset: 1,
+        address: 0x37,
+        reset: 0x01,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -656,8 +656,8 @@ device Device {
     },
     /// Set the packet postamble length.
     register PCKT_PSTMBL {
-        address: 56,
-        reset: 0,
+        address: 0x38,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -665,8 +665,8 @@ device Device {
         },
     },
     register PROTOCOL2 {
-        address: 57,
-        reset: 64,
+        address: 0x39,
+        reset: 0x40,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -691,8 +691,8 @@ device Device {
         },
     },
     register PROTOCOL1 {
-        address: 58,
-        reset: 0,
+        address: 0x3A,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -715,8 +715,8 @@ device Device {
         },
     },
     register PROTOCOL0 {
-        address: 59,
-        reset: 8,
+        address: 0x3B,
+        reset: 0x08,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -732,8 +732,8 @@ device Device {
     },
     /// Set the RX FIFO almost full threshold.
     register FIFO_CONFIG3 {
-        address: 60,
-        reset: 48,
+        address: 0x3C,
+        reset: 0x30,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -742,8 +742,8 @@ device Device {
     },
     /// Set the RX FIFO almost empty threshold.
     register FIFO_CONFIG2 {
-        address: 61,
-        reset: 48,
+        address: 0x3D,
+        reset: 0x30,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -752,8 +752,8 @@ device Device {
     },
     /// Set the TX FIFO almost full threshold.
     register FIFO_CONFIG1 {
-        address: 62,
-        reset: 48,
+        address: 0x3E,
+        reset: 0x30,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -762,8 +762,8 @@ device Device {
     },
     /// Set the TX FIFO almost empty threshold.
     register FIFO_CONFIG0 {
-        address: 63,
-        reset: 48,
+        address: 0x3F,
+        reset: 0x30,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -772,8 +772,8 @@ device Device {
     },
     /// Packet filter options
     register PCKT_FLT_OPTIONS {
-        address: 64,
-        reset: 64,
+        address: 0x40,
+        reset: 0x40,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -793,8 +793,8 @@ device Device {
     },
     /// Mask register for source address filtering.
     register PCKT_FLT_GOALS4 {
-        address: 65,
-        reset: 0,
+        address: 0x41,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -803,8 +803,8 @@ device Device {
     },
     /// If dual sync mode enabled: dual SYNC word byte 3, Otherwise RX packet source or TX packet destination field.
     register PCKT_FLT_GOALS3 {
-        address: 66,
-        reset: 0,
+        address: 0x42,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -813,8 +813,8 @@ device Device {
     },
     /// If dual sync mode enabled: dual SYNC word byte 2, Broadcast address.
     register PCKT_FLT_GOALS2 {
-        address: 67,
-        reset: 0,
+        address: 0x43,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -823,8 +823,8 @@ device Device {
     },
     /// If dual sync mode enabled: dual SYNC word byte 1, Multicast address.
     register PCKT_FLT_GOALS1 {
-        address: 68,
-        reset: 0,
+        address: 0x44,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -833,8 +833,8 @@ device Device {
     },
     /// If dual sync mode enabled: dual SYNC word byte 0, Tx packet source or RX packet destination field.
     register PCKT_FLT_GOALS0 {
-        address: 69,
-        reset: 0,
+        address: 0x45,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -843,8 +843,8 @@ device Device {
     },
     /// Counter for RX timer.
     register TIMERS5 {
-        address: 70,
-        reset: 1,
+        address: 0x46,
+        reset: 0x01,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -853,8 +853,8 @@ device Device {
     },
     /// Prescaler for RX timer.
     register TIMERS4 {
-        address: 71,
-        reset: 0,
+        address: 0x47,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -863,8 +863,8 @@ device Device {
     },
     /// Prescaler for wake up timer.
     register TIMERS3 {
-        address: 72,
-        reset: 1,
+        address: 0x48,
+        reset: 0x01,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -873,8 +873,8 @@ device Device {
     },
     /// Counter for wake up timer.
     register TIMERS2 {
-        address: 73,
-        reset: 0,
+        address: 0x49,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -883,8 +883,8 @@ device Device {
     },
     /// Prescaler value for reload operation of wake up timer.
     register TIMERS1 {
-        address: 74,
-        reset: 1,
+        address: 0x4A,
+        reset: 0x01,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -893,8 +893,8 @@ device Device {
     },
     /// Counter value for reload operation of wake up timer.
     register TIMERS0 {
-        address: 75,
-        reset: 0,
+        address: 0x4B,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -903,8 +903,8 @@ device Device {
     },
     /// The seed for the random generator used to apply the CSMA algorithm.
     register CSMA_CONF3 {
-        address: 76,
-        reset: 19456,
+        address: 0x4C,
+        reset: 0x4C00,
         fields: fieldset _ {
             size-bytes: 2,
         
@@ -912,8 +912,8 @@ device Device {
         },
     },
     register CSMA_CONF1 {
-        address: 78,
-        reset: 4,
+        address: 0x4E,
+        reset: 0x04,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -933,8 +933,8 @@ device Device {
         },
     },
     register CSMA_CONF0 {
-        address: 79,
-        reset: 0,
+        address: 0x4F,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -946,8 +946,8 @@ device Device {
     },
     /// Enable the routing of the interrupt flag on the configured IRQ GPIO.
     register IRQ_MASK {
-        address: 80,
-        reset: 0,
+        address: 0x50,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 4,
         
@@ -1006,8 +1006,8 @@ device Device {
     },
     /// Sniff timer configuration.
     register FAST_RX_TIMER {
-        address: 84,
-        reset: 40,
+        address: 0x54,
+        reset: 0x28,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1016,8 +1016,8 @@ device Device {
     },
     /// Output power level for 8th slot.
     register PA_POWER8 {
-        address: 90,
-        reset: 1,
+        address: 0x5A,
+        reset: 0x01,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1026,8 +1026,8 @@ device Device {
     },
     /// Output power level for 7th slot.
     register PA_POWER7 {
-        address: 91,
-        reset: 12,
+        address: 0x5B,
+        reset: 0x0C,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1036,8 +1036,8 @@ device Device {
     },
     /// Output power level for 6th slot.
     register PA_POWER6 {
-        address: 92,
-        reset: 24,
+        address: 0x5C,
+        reset: 0x18,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1046,8 +1046,8 @@ device Device {
     },
     /// Output power level for 5th slot.
     register PA_POWER5 {
-        address: 93,
-        reset: 36,
+        address: 0x5D,
+        reset: 0x24,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1056,8 +1056,8 @@ device Device {
     },
     /// Output power level for 4th slot.
     register PA_POWER4 {
-        address: 94,
-        reset: 48,
+        address: 0x5E,
+        reset: 0x30,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1066,8 +1066,8 @@ device Device {
     },
     /// Output power level for 3th slot.
     register PA_POWER3 {
-        address: 95,
-        reset: 72,
+        address: 0x5F,
+        reset: 0x48,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1076,8 +1076,8 @@ device Device {
     },
     /// Output power level for 2nd slot.
     register PA_POWER2 {
-        address: 96,
-        reset: 96,
+        address: 0x60,
+        reset: 0x60,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1086,8 +1086,8 @@ device Device {
     },
     /// Output power level for 1st slot.
     register PA_POWER1 {
-        address: 97,
-        reset: 0,
+        address: 0x61,
+        reset: 0x00,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1095,8 +1095,8 @@ device Device {
         },
     },
     register PA_POWER0 {
-        address: 98,
-        reset: 71,
+        address: 0x62,
+        reset: 0x47,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1113,8 +1113,8 @@ device Device {
         },
     },
     register PA_CONFIG1 {
-        address: 99,
-        reset: 3,
+        address: 0x63,
+        reset: 0x03,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1130,8 +1130,8 @@ device Device {
         },
     },
     register PA_CONFIG0 {
-        address: 100,
-        reset: 138,
+        address: 0x64,
+        reset: 0x8A,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1165,8 +1165,8 @@ device Device {
         },
     },
     register SYNTH_CONFIG2 {
-        address: 101,
-        reset: 208,
+        address: 0x65,
+        reset: 0xD0,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1175,8 +1175,8 @@ device Device {
         },
     },
     register VCO_CONFIG {
-        address: 104,
-        reset: 3,
+        address: 0x68,
+        reset: 0x03,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1187,8 +1187,8 @@ device Device {
         },
     },
     register XO_RCO_CONF1 {
-        address: 108,
-        reset: 69,
+        address: 0x6C,
+        reset: 0x45,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1197,8 +1197,8 @@ device Device {
         },
     },
     register XO_RCO_CONF0 {
-        address: 109,
-        reset: 48,
+        address: 0x6D,
+        reset: 0x30,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1217,8 +1217,8 @@ device Device {
         },
     },
     register RCO_CALIBR_CONF3 {
-        address: 110,
-        reset: 28749,
+        address: 0x6E,
+        reset: 0x704D,
         fields: fieldset _ {
             size-bytes: 2,
         
@@ -1229,8 +1229,8 @@ device Device {
         },
     },
     register PM_CONF4 {
-        address: 117,
-        reset: 23,
+        address: 0x75,
+        reset: 0x17,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1239,8 +1239,8 @@ device Device {
         },
     },
     register PM_CONF3 {
-        address: 118,
-        reset: 8192,
+        address: 0x76,
+        reset: 0x2000,
         fields: fieldset _ {
             size-bytes: 2,
         
@@ -1254,8 +1254,8 @@ device Device {
         },
     },
     register PM_CONF1 {
-        address: 120,
-        reset: 57,
+        address: 0x78,
+        reset: 0x39,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1284,8 +1284,8 @@ device Device {
         },
     },
     register PM_CONF0 {
-        address: 121,
-        reset: 66,
+        address: 0x79,
+        reset: 0x42,
         fields: fieldset _ {
             size-bytes: 1,
         
@@ -1316,8 +1316,8 @@ device Device {
         },
     },
     register MC_STATE1 {
-        address: 141,
-        reset: 82,
+        address: 0x8D,
+        reset: 0x52,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1335,8 +1335,8 @@ device Device {
         },
     },
     register MC_STATE0 {
-        address: 142,
-        reset: 7,
+        address: 0x8E,
+        reset: 0x07,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1370,8 +1370,8 @@ device Device {
     },
     /// Number of elements in TX FIFO.
     register TX_FIFO_STATUS {
-        address: 143,
-        reset: 0,
+        address: 0x8F,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1382,8 +1382,8 @@ device Device {
     },
     /// Number of elements in RX FIFO.
     register RX_FIFO_STATUS {
-        address: 144,
-        reset: 0,
+        address: 0x90,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1393,8 +1393,8 @@ device Device {
         },
     },
     register RCO_CALIBR_OUT4 {
-        address: 148,
-        reset: 112,
+        address: 0x94,
+        reset: 0x70,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1406,8 +1406,8 @@ device Device {
         },
     },
     register RCO_CALIBR_OUT3 {
-        address: 149,
-        reset: 0,
+        address: 0x95,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1417,8 +1417,8 @@ device Device {
         },
     },
     register VCO_CALIBR_OUT1 {
-        address: 153,
-        reset: 0,
+        address: 0x99,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1428,8 +1428,8 @@ device Device {
         },
     },
     register VCO_CALIBR_OUT0 {
-        address: 154,
-        reset: 0,
+        address: 0x9A,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1439,8 +1439,8 @@ device Device {
         },
     },
     register TX_PCKT_INFO {
-        address: 156,
-        reset: 0,
+        address: 0x9C,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1452,8 +1452,8 @@ device Device {
         },
     },
     register RX_PCKT_INFO {
-        address: 157,
-        reset: 0,
+        address: 0x9D,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1466,8 +1466,8 @@ device Device {
     },
     /// AFC corrected value.
     register AFC_CORR {
-        address: 158,
-        reset: 0,
+        address: 0x9E,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1477,8 +1477,8 @@ device Device {
     },
     /// PQI value of the received packet.
     register LINK_QUALIF2 {
-        address: 159,
-        reset: 0,
+        address: 0x9F,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1488,8 +1488,8 @@ device Device {
         },
     },
     register LINK_QUALIF1 {
-        address: 160,
-        reset: 0,
+        address: 0xA0,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1502,8 +1502,8 @@ device Device {
     },
     /// RSSI level captured at the end of the SYNC word detection of the received packet.
     register RSSI_LEVEL {
-        address: 162,
-        reset: 0,
+        address: 0xA2,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1515,8 +1515,8 @@ device Device {
     },
     /// The length of the packet received.
     register RX_PCKT_LEN {
-        address: 164,
-        reset: 0,
+        address: 0xA4,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 2,
@@ -1526,8 +1526,8 @@ device Device {
     },
     /// CRC field 3 of the received packet.
     register CRC_FIELD3 {
-        address: 166,
-        reset: 0,
+        address: 0xA6,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1537,8 +1537,8 @@ device Device {
     },
     /// CRC field 2 of the received packet.
     register CRC_FIELD2 {
-        address: 167,
-        reset: 0,
+        address: 0xA7,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1548,8 +1548,8 @@ device Device {
     },
     /// CRC field 1 of the received packet.
     register CRC_FIELD1 {
-        address: 168,
-        reset: 0,
+        address: 0xA8,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1559,8 +1559,8 @@ device Device {
     },
     /// CRC field 0 of the received packet.
     register CRC_FIELD0 {
-        address: 169,
-        reset: 0,
+        address: 0xA9,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1570,8 +1570,8 @@ device Device {
     },
     /// Source address field of the received packet.
     register RX_ADDRE_FIELD1 {
-        address: 170,
-        reset: 0,
+        address: 0xAA,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1581,8 +1581,8 @@ device Device {
     },
     /// Destination address field of the received packet.
     register RX_ADDRE_FIELD0 {
-        address: 171,
-        reset: 0,
+        address: 0xAB,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1592,8 +1592,8 @@ device Device {
     },
     /// RSSI level of the received packet, which supports continuous fast SPI reading.
     register RSSI_LEVEL_RUN {
-        address: 239,
-        reset: 0,
+        address: 0xEF,
+        reset: 0x00,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1603,8 +1603,8 @@ device Device {
     },
     /// S2-LP part number
     register DEVICE_INFO1 {
-        address: 240,
-        reset: 3,
+        address: 0xF0,
+        reset: 0x03,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1614,8 +1614,8 @@ device Device {
     },
     /// S2-LP version number
     register DEVICE_INFO0 {
-        address: 241,
-        reset: 193,
+        address: 0xF1,
+        reset: 0xC1,
         access: RO,
         fields: fieldset _ {
             size-bytes: 1,
@@ -1625,8 +1625,8 @@ device Device {
     },
     /// Interrupt status register
     register IRQ_STATUS {
-        address: 250,
-        reset: 591104,
+        address: 0xFA,
+        reset: 0x90500,
         access: RO,
         fields: IRQ_MASK,
     },
