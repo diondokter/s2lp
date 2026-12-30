@@ -5,7 +5,7 @@
 
 use defmt::unwrap;
 use embassy_executor::Spawner;
-use embassy_stm32::low_power::Executor;
+use panic_probe as _;
 use s2lp::S2lp;
 use s2lp::{
     ll::{CrcMode, LenWid},
@@ -13,17 +13,9 @@ use s2lp::{
     states::{rx::RxResult, shutdown::Config},
 };
 use stm32u0_examples::{init_board_lp, BoardLp};
-use {defmt_rtt as _, panic_probe as _};
 
-#[cortex_m_rt::entry]
-fn main() -> ! {
-    Executor::take().run(|spawner| {
-        unwrap!(spawner.spawn(async_main(spawner)));
-    });
-}
-
-#[embassy_executor::task]
-async fn async_main(_spawner: Spawner) -> ! {
+#[embassy_executor::main(executor = "embassy_stm32::executor::Executor", entry = "cortex_m_rt::entry")]
+async fn main(_spawner: Spawner) -> ! {
     let BoardLp {
         mut spi,
         sdn,

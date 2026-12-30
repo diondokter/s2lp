@@ -1,0 +1,13 @@
+[default.general]
+chip = "stm32u083rctx"
+
+[default.flashing]
+preverify = true
+
+[default.rtt]
+enabled = true
+
+up_channels = [
+    { channel = 0, mode = "BlockIfFull", format = "Defmt" },
+    { channel = 1, mode = "BlockIfFull", format = "BinaryLE", socket = "127.0.0.1:12345" },
+]

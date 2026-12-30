@@ -1,5 +1,8 @@
 #![no_std]
 
+#[cfg(all(feature = "normal-power", feature = "low-power"))]
+compile_error!("The `normal-power` and `low-power` features are mutually exclusive and cannot be enabled at the same time!");
+
 use defmt::unwrap;
 use embassy_stm32::exti::ExtiInput;
 use embassy_stm32::gpio::{Input, Level, Output, Speed};
@@ -8,10 +11,15 @@ use embassy_stm32::spi::mode::Master;
 use embassy_stm32::spi::{Config, Spi, MODE_0};
 use embassy_stm32::time::Hertz;
 use embassy_stm32::{bind_interrupts, dma, exti, peripherals, Peri};
+use embassy_sync::blocking_mutex::raw::NoopRawMutex;
+use embassy_sync::blocking_mutex::Mutex;
 use embedded_hal_bus::spi::ExclusiveDevice;
+use panic_probe as _;
+use rtt_target::ChannelMode::NoBlockSkip;
+use rtt_target::UpChannel;
 use s2lp::states::Shutdown;
 use s2lp::S2lp;
-use {defmt_rtt as _, panic_probe as _};
+use static_cell::StaticCell;
 
 bind_interrupts!(struct Irqs {
     EXTI0_1 => exti::InterruptHandler<embassy_stm32::interrupt::typelevel::EXTI0_1>;
@@ -68,15 +76,6 @@ pub fn init_board() -> Board {
 pub fn init_board_lp() -> BoardLp {
     let p = init_chip();
 
-    #[cfg(feature = "low-power")]
-    {
-        let rtc = embassy_stm32::rtc::Rtc::new(p.RTC, embassy_stm32::rtc::RtcConfig::default());
-        static RTC: static_cell::StaticCell<embassy_stm32::rtc::Rtc> =
-            static_cell::StaticCell::new();
-        let rtc = RTC.init(rtc);
-        embassy_stm32::low_power::stop_with_rtc(rtc);
-    }
-
     #[cfg(not(feature = "dk"))]
     let shutdown = Output::new(p.PA8, Level::Low, Speed::VeryHigh);
     #[cfg(feature = "dk")]
@@ -114,6 +113,30 @@ pub fn init_board_lp() -> BoardLp {
 }
 
 fn init_chip() -> embassy_stm32::Peripherals {
+    let channels = rtt_target::rtt_init! {
+        up: {
+            0: {
+                size: 1024,
+                mode: NoBlockSkip,
+                name: "defmt"
+            }
+            1: {
+                size: 1024,
+                mode: NoBlockSkip,
+                name: "dd-trace"
+            }
+        }
+    };
+
+    rtt_target::set_defmt_channel(channels.up.0);
+    static TRACE_LOGGER: StaticCell<RttTraceInterface> = StaticCell::new();
+    unsafe {
+        device_driver::trace::set_global_trace_interface_racy(TRACE_LOGGER.init(
+            RttTraceInterface(Mutex::new(TraceWrite(channels.up.1)), Mutex::new(0)),
+        ))
+        .unwrap();
+    }
+
     defmt::info!("Initializing microcontroller");
 
     // Init the chip
@@ -132,7 +155,7 @@ fn init_chip() -> embassy_stm32::Peripherals {
         config.rcc.sys = Sysclk::PLL1_R;
 
         if cfg!(feature = "low-power") {
-            config.enable_debug_during_sleep = false;
+            // config.enable_debug_during_sleep = false;
         }
     }
 
@@ -196,5 +219,32 @@ impl LpSpi {
             embassy_time::Delay,
         )
         .unwrap()
+    }
+}
+
+struct RttTraceInterface(Mutex<NoopRawMutex, TraceWrite>, Mutex<NoopRawMutex, u8>);
+
+impl device_driver::trace::TraceInterface for RttTraceInterface {
+    fn with_writer(&self, f: &mut dyn FnMut(&mut dyn device_driver::trace::Write)) {
+        self.0.lock(|writer| f(writer));
+    }
+
+    fn timestamp(&self) -> Option<u64> {
+        Some(embassy_time::Instant::now().as_micros())
+    }
+
+    fn next_id(&self) -> u8 {
+        self.1.lock(|id| {
+            let current = *id;
+            *id = id.wrapping_add(1);
+            current
+        })
+    }
+}
+
+struct TraceWrite(UpChannel);
+impl device_driver::trace::Write for TraceWrite {
+    fn write(&mut self, buf: &[u8]) {
+        self.0.write(buf);
     }
 }

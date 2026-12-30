@@ -3,13 +3,13 @@
 
 use defmt::unwrap;
 use embassy_executor::Spawner;
+use panic_probe as _;
 use s2lp::{
     ll::CrcMode,
     packet_format::{Ieee802154G, Ieee802154GConfig, Ieee802154GTxMetaData, PreamblePattern},
     states::shutdown::Config,
 };
 use stm32u0_examples::{init_board, Board};
-use {defmt_rtt as _, panic_probe as _};
 
 #[embassy_executor::main]
 async fn main(_spawner: Spawner) -> ! {
