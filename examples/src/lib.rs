@@ -4,12 +4,20 @@ use defmt::unwrap;
 use embassy_stm32::exti::ExtiInput;
 use embassy_stm32::gpio::{Input, Level, Output, Speed};
 use embassy_stm32::mode::Async;
+use embassy_stm32::spi::mode::Master;
 use embassy_stm32::spi::{Config, Spi, MODE_0};
 use embassy_stm32::time::Hertz;
+use embassy_stm32::{bind_interrupts, dma, exti, peripherals, Peri};
 use embedded_hal_bus::spi::ExclusiveDevice;
 use s2lp::states::Shutdown;
 use s2lp::S2lp;
 use {defmt_rtt as _, panic_probe as _};
+
+bind_interrupts!(struct Irqs {
+    EXTI0_1 => exti::InterruptHandler<embassy_stm32::interrupt::typelevel::EXTI0_1>;
+    DMA1_CHANNEL1 => dma::InterruptHandler<peripherals::DMA1_CH1>;
+    DMA1_CHANNEL2_3 => dma::InterruptHandler<peripherals::DMA1_CH2>;
+});
 
 pub fn init_board() -> Board {
     let p = init_chip();
@@ -18,7 +26,7 @@ pub fn init_board() -> Board {
     let shutdown = Output::new(p.PA8, Level::Low, Speed::VeryHigh);
     #[cfg(feature = "dk")]
     let shutdown = Output::new(p.PD2, Level::Low, Speed::VeryHigh);
-    let s2_gpio0 = ExtiInput::new(p.PA0, p.EXTI0, embassy_stm32::gpio::Pull::None);
+    let s2_gpio0 = ExtiInput::new(p.PA0, p.EXTI0, embassy_stm32::gpio::Pull::None, Irqs);
     let s2_gpio1 = Input::new(p.PA2, embassy_stm32::gpio::Pull::None);
     let s2_gpio2 = Input::new(p.PA3, embassy_stm32::gpio::Pull::None);
     let s2_gpio3 = Input::new(p.PA5, embassy_stm32::gpio::Pull::None);
@@ -28,7 +36,7 @@ pub fn init_board() -> Board {
     spi_config.frequency = Hertz(8_000_000);
 
     let spi = Spi::new(
-        p.SPI1, p.PB3, p.PA7, p.PA6, p.DMA1_CH1, p.DMA1_CH2, spi_config,
+        p.SPI1, p.PB3, p.PA7, p.PA6, p.DMA1_CH1, p.DMA1_CH2, Irqs, spi_config,
     );
     let cs = Output::new(p.PA1, Level::High, Speed::VeryHigh);
 
@@ -63,7 +71,8 @@ pub fn init_board_lp() -> BoardLp {
     #[cfg(feature = "low-power")]
     {
         let rtc = embassy_stm32::rtc::Rtc::new(p.RTC, embassy_stm32::rtc::RtcConfig::default());
-        static RTC: static_cell::StaticCell<embassy_stm32::rtc::Rtc> = static_cell::StaticCell::new();
+        static RTC: static_cell::StaticCell<embassy_stm32::rtc::Rtc> =
+            static_cell::StaticCell::new();
         let rtc = RTC.init(rtc);
         embassy_stm32::low_power::stop_with_rtc(rtc);
     }
@@ -72,7 +81,7 @@ pub fn init_board_lp() -> BoardLp {
     let shutdown = Output::new(p.PA8, Level::Low, Speed::VeryHigh);
     #[cfg(feature = "dk")]
     let shutdown = Output::new(p.PD2, Level::Low, Speed::VeryHigh);
-    let s2_gpio0 = ExtiInput::new(p.PA0, p.EXTI0, embassy_stm32::gpio::Pull::Down);
+    let s2_gpio0 = ExtiInput::new(p.PA0, p.EXTI0, embassy_stm32::gpio::Pull::Down, Irqs);
     let s2_gpio1 = Input::new(p.PA2, embassy_stm32::gpio::Pull::None);
     let s2_gpio2 = Input::new(p.PA3, embassy_stm32::gpio::Pull::None);
     let s2_gpio3 = Input::new(p.PA5, embassy_stm32::gpio::Pull::None);
@@ -131,15 +140,16 @@ fn init_chip() -> embassy_stm32::Peripherals {
 }
 
 pub struct Board {
+    #[allow(clippy::type_complexity)]
     pub s2: S2lp<
         Shutdown,
         ExclusiveDevice<
-            embassy_stm32::spi::Spi<'static, embassy_stm32::mode::Async>,
+            embassy_stm32::spi::Spi<'static, Async, Master>,
             Output<'static>,
             embassy_time::Delay,
         >,
         Output<'static>,
-        ExtiInput<'static>,
+        ExtiInput<'static, Async>,
         embassy_time::Delay,
     >,
     pub s2_gpio1: Input<'static>,
@@ -150,38 +160,39 @@ pub struct Board {
 pub struct BoardLp {
     pub spi: LpSpi,
     pub sdn: Output<'static>,
-    pub s2_gpio0: ExtiInput<'static>,
+    pub s2_gpio0: ExtiInput<'static, Async>,
     pub s2_gpio1: Input<'static>,
     pub s2_gpio2: Input<'static>,
     pub s2_gpio3: Input<'static>,
 }
 
 pub struct LpSpi {
-    peri: embassy_stm32::peripherals::SPI1,
-    sck: embassy_stm32::peripherals::PB3,
-    miso: embassy_stm32::peripherals::PA6,
-    mosi: embassy_stm32::peripherals::PA7,
-    tx_dma: embassy_stm32::peripherals::DMA1_CH1,
-    rx_dma: embassy_stm32::peripherals::DMA1_CH2,
+    peri: Peri<'static, embassy_stm32::peripherals::SPI1>,
+    sck: Peri<'static, embassy_stm32::peripherals::PB3>,
+    miso: Peri<'static, embassy_stm32::peripherals::PA6>,
+    mosi: Peri<'static, embassy_stm32::peripherals::PA7>,
+    tx_dma: Peri<'static, embassy_stm32::peripherals::DMA1_CH1>,
+    rx_dma: Peri<'static, embassy_stm32::peripherals::DMA1_CH2>,
     config: embassy_stm32::spi::Config,
-    cs: embassy_stm32::peripherals::PA1,
+    cs: Peri<'static, embassy_stm32::peripherals::PA1>,
 }
 
 impl LpSpi {
     pub fn get_spi(
         &mut self,
-    ) -> ExclusiveDevice<Spi<'_, Async>, Output<'_>, embassy_time::Delay> {
+    ) -> ExclusiveDevice<Spi<'_, Async, Master>, Output<'_>, embassy_time::Delay> {
         ExclusiveDevice::new(
             Spi::new(
-                &mut self.peri,
-                &mut self.sck,
-                &mut self.mosi,
-                &mut self.miso,
-                &mut self.tx_dma,
-                &mut self.rx_dma,
+                self.peri.reborrow(),
+                self.sck.reborrow(),
+                self.mosi.reborrow(),
+                self.miso.reborrow(),
+                self.tx_dma.reborrow(),
+                self.rx_dma.reborrow(),
+                Irqs,
                 self.config,
             ),
-            Output::new(&mut self.cs, Level::High, Speed::VeryHigh),
+            Output::new(self.cs.reborrow(), Level::High, Speed::VeryHigh),
             embassy_time::Delay,
         )
         .unwrap()
